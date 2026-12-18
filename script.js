@@ -1,8 +1,10 @@
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
 const serviceSelect = document.querySelector("#service-select");
-const whatsappContact = document.querySelector("#whatsapp-contact");
-const phone = "5491178190457";
+const quoteForm = document.querySelector("#quote-form");
+const quoteMessage = document.querySelector("#quote-message");
+const clientName = document.querySelector("#client-name");
+const clientProject = document.querySelector("#client-project");
 
 function closeMenu() {
   menuButton.setAttribute("aria-expanded", "false");
@@ -23,21 +25,45 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-function updateContactLink() {
-  const service = serviceSelect.value;
-  const message = service
-    ? `Hola Damián, quiero consultar por: ${service}.`
-    : "Hola Damián, quiero consultarte por una página web.";
-  whatsappContact.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-}
-
-serviceSelect.addEventListener("change", updateContactLink);
-
 document.querySelectorAll("[data-service]").forEach((link) => {
   link.addEventListener("click", () => {
     serviceSelect.value = link.dataset.service;
-    updateContactLink();
   });
+});
+
+[clientName, clientProject].forEach((field) => {
+  field.addEventListener("input", () => field.setCustomValidity(""));
+});
+
+quoteForm.addEventListener("submit", (event) => {
+  const requiredFields = [clientName, clientProject];
+  const emptyField = requiredFields.find((field) => !field.value.trim());
+  if (emptyField) {
+    event.preventDefault();
+    emptyField.setCustomValidity("Completá este campo para continuar.");
+    emptyField.reportValidity();
+    return;
+  }
+
+  const fields = [
+    ["Nombre", clientName.value],
+    ["Negocio", document.querySelector("#client-business").value],
+    ["Servicio", serviceSelect.value],
+    ["Web actual", document.querySelector("#client-website").value],
+    ["Plazo estimado", document.querySelector("#client-timeline").value],
+  ];
+  const details = fields
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+
+  quoteMessage.value = [
+    "Hola Damián, quiero solicitar un presupuesto.",
+    "",
+    ...details,
+    "",
+    "Detalles del proyecto:",
+    clientProject.value.trim(),
+  ].join("\n");
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
