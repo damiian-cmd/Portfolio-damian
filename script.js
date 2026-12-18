@@ -59,3 +59,41 @@ function refreshItalicaPreview() {
 refreshItalicaPreview();
 setInterval(refreshItalicaPreview, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", refreshItalicaPreview);
+
+const siteHeader = document.querySelector(".site-header");
+
+function updateScrollProgress() {
+  const scrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollDistance > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollDistance)) : 0;
+  siteHeader.style.setProperty("--scroll-progress", String(progress));
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+document.querySelectorAll(".faq-list details").forEach((question) => {
+  question.addEventListener("toggle", updateScrollProgress);
+});
+updateScrollProgress();
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const targets = document.querySelectorAll(
+    ".section-heading, .section-top, .service, .project-preview, .project-details, " +
+    ".method-list article, .pricing-content, .faq-list details, .contact-inner > div"
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove("reveal-waiting");
+      entry.target.classList.add("reveal-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -30px 0px", threshold: 0.08 });
+
+  targets.forEach((target) => {
+    if (target.getBoundingClientRect().bottom <= 0) return;
+    target.classList.add("reveal-waiting");
+    observer.observe(target);
+  });
+}
