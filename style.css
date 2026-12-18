@@ -100,16 +100,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .arrow-link:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 
 .section-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
-.project-card { min-width: 0; }
-.project-image { aspect-ratio: 1.55; border: 1px solid var(--muted-rule); }
+.project-card { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(30px, 5vw, 72px); align-items: center; }
+.project-image { aspect-ratio: 1.75; border: 1px solid var(--muted-rule); }
 .project-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
-.project-card:not(:first-child) .project-image img { object-position: 45% center; }
 .project-card .image-arrow { width: 34px; height: 34px; top: 9px; right: 9px; font-size: 1.17rem; }
-.project-type { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; margin-top: 17px; margin-bottom: 5px; }
-.project-card h3 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 400; margin-bottom: 8px; }
+.project-type { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; margin-bottom: 9px; }
+.project-card h3 { font-family: var(--serif); font-size: clamp(2rem, 3.2vw, 3.25rem); font-weight: 400; margin-bottom: 12px; }
 .project-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.project-card > p:last-child { font-size: .92rem; }
+.project-details > p:not(.project-type) { font-size: 1rem; max-width: 360px; }
+.project-details .text-link { margin-top: 18px; }
 
 .method-list article { padding: 22px 0; border-bottom: 1px solid var(--muted-rule); }
 .method-list article:first-child { border-top: 1px solid var(--rule); padding-top: 21px; }
@@ -190,9 +189,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .service p { font-size: .88rem; }
   .service-number { font-size: 1.13rem; }
   .section-top { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 22px; }
-  .project-grid { grid-template-columns: 1fr; gap: 31px; }
+  .project-card { grid-template-columns: 1fr; gap: 16px; }
   .project-image { aspect-ratio: 1.7; }
-  .project-type { margin-top: 11px; }
+  .project-type { margin-top: 0; }
   .project-card h3 { font-size: 1.8rem; margin-bottom: 5px; }
   .contact-inner { grid-template-columns: 1fr; padding: 48px 0; gap: 30px; }
   .contact h2 { font-size: clamp(2.8rem, 9vw, 4rem); }
