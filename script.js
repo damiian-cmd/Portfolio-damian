@@ -1,1 +1,43 @@
-document.getElementById('year').textContent=new Date().getFullYear();const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let elements=document.querySelectorAll('.work-card,.section-title,.service-list>div,.method-grid article');let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.06});elements.forEach(e=>{e.classList.add('reveal');observer.observe(e)})}
+const menuButton = document.querySelector(".menu-button");
+const navigation = document.querySelector("#navigation");
+const serviceSelect = document.querySelector("#service-select");
+const whatsappContact = document.querySelector("#whatsapp-contact");
+const phone = "5491178190457";
+
+function closeMenu() {
+  menuButton.setAttribute("aria-expanded", "false");
+  navigation.classList.remove("is-open");
+}
+
+menuButton.addEventListener("click", () => {
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!isOpen));
+  navigation.classList.toggle("is-open", !isOpen);
+});
+
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
+});
+
+function updateContactLink() {
+  const service = serviceSelect.value;
+  const message = service
+    ? `Hola Damián, quiero consultar por: ${service}.`
+    : "Hola Damián, quiero consultarte por una página web.";
+  whatsappContact.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+serviceSelect.addEventListener("change", updateContactLink);
+
+document.querySelectorAll("[data-service]").forEach((link) => {
+  link.addEventListener("click", () => {
+    serviceSelect.value = link.dataset.service;
+    updateContactLink();
+  });
+});
+
+document.querySelector("#year").textContent = new Date().getFullYear();
