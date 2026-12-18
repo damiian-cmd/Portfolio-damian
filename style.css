@@ -152,10 +152,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .monthly-plan { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--muted-rule); }
 .monthly-plan:last-child { border-bottom-color: var(--rule); }
 .monthly-plan h3 { font-size: 1.04rem; font-weight: 700; line-height: 1.4; }
-.monthly-terms { grid-column: 2; grid-row: 1 / span 2; text-align: right; display: flex; flex-direction: column; gap: 4px; }
-.monthly-terms p { line-height: 1.4; }
-.monthly-price { font-size: .97rem; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.monthly-hours { font-size: .85rem; font-weight: 600; }
+.monthly-price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: .97rem; font-weight: 600; color: var(--ink); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .monthly-scope { grid-column: 1; font-size: .91rem; line-height: 1.6; }
 .faq-list { border-top: 1px solid var(--rule); }
 .faq-list details { border-bottom: 1px solid var(--muted-rule); }
@@ -283,7 +280,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .price-table th { padding-right: 9px; }
   .monthly-common { margin-top: 18px; padding-top: 15px; max-width: none; }
   .monthly-plan { grid-template-columns: 1fr; gap: 8px; padding: 17px 0; }
-  .monthly-terms { grid-column: 1; grid-row: auto; text-align: left; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 5px 15px; }
+  .monthly-price { grid-column: 1; grid-row: auto; text-align: left; }
   .monthly-plan h3 { font-size: 1.03rem; }
 }
 @media (max-width: 360px) {
