@@ -78,7 +78,7 @@ updateScrollProgress();
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   const targets = document.querySelectorAll(
-    ".section-heading, .section-top, .service, .project-preview, .project-details, " +
+    ".section-heading, .section-top, .service, .project-preview, .project-details, .case-study article, .about-content, " +
     ".method-list article, .pricing-content, .faq-list details, .contact-inner > div"
   );
 
