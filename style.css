@@ -145,6 +145,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .creation-prices td { font-weight: 600; }
 .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
 .price-note { font-size: .84rem; margin: 18px 0 20px; line-height: 1.7; }
+.monthly-common { border-top: 1px solid var(--muted-rule); padding-top: 19px; margin-top: 26px; max-width: 320px; }
+.monthly-common h3 { font-size: .96rem; margin-bottom: 9px; }
+.monthly-common ul { margin: 0; padding-left: 18px; color: var(--body); font-size: .9rem; line-height: 1.7; }
+.monthly-plans { border-top: 1px solid var(--rule); }
+.monthly-plan { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--muted-rule); }
+.monthly-plan:last-child { border-bottom-color: var(--rule); }
+.monthly-plan h3 { font-size: 1.04rem; font-weight: 700; line-height: 1.4; }
+.monthly-terms { grid-column: 2; grid-row: 1 / span 2; text-align: right; display: flex; flex-direction: column; gap: 4px; }
+.monthly-terms p { line-height: 1.4; }
+.monthly-price { font-size: .97rem; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.monthly-hours { font-size: .85rem; font-weight: 600; }
+.monthly-scope { grid-column: 1; font-size: .91rem; line-height: 1.6; }
 .faq-list { border-top: 1px solid var(--rule); }
 .faq-list details { border-bottom: 1px solid var(--muted-rule); }
 .faq-list details:last-child { border-bottom: 1px solid var(--rule); }
@@ -269,6 +281,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .site-footer { flex-direction: column; align-items: flex-start; gap: 9px; padding: 22px 0; }
   .price-table { font-size: .83rem; }
   .price-table th { padding-right: 9px; }
+  .monthly-common { margin-top: 18px; padding-top: 15px; max-width: none; }
+  .monthly-plan { grid-template-columns: 1fr; gap: 8px; padding: 17px 0; }
+  .monthly-terms { grid-column: 1; grid-row: auto; text-align: left; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 5px 15px; }
+  .monthly-plan h3 { font-size: 1.03rem; }
 }
 @media (max-width: 360px) {
   .wrap { width: calc(100% - 32px); }
