@@ -64,6 +64,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .navigation > a:not(.button) { position: relative; }
 .navigation > a:not(.button)::after { content: ""; position: absolute; right: 0; bottom: -4px; left: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .navigation > a:not(.button):hover::after, .navigation > a:not(.button):focus-visible::after { transform: scaleX(1); }
+.navigation > a[aria-current="page"]::after { transform: scaleX(1); }
 .footer-links a:hover, .contact-info a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .menu-button { display: none; background: transparent; border: 1px solid var(--ink); color: var(--ink); padding: 7px 12px; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 23px; min-height: 54px; padding: 14px 21px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font-size: .91rem; font-weight: 600; line-height: 1.4; transition: background .22s, color .22s, transform .28s var(--ease), box-shadow .28s var(--ease); }
@@ -79,6 +80,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .hero-title-line { display: inline-block; }
 .hero-description { font-size: clamp(1rem, 1.45vw, 1.22rem); line-height: 1.65; max-width: 535px; }
 .hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 30px; flex-wrap: wrap; }
+.pricing-hero { border-bottom: 1px solid var(--rule); }
 .benefits { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--rule); font-size: .87rem; font-weight: 500; }
 .benefits > div { padding: 17px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .benefits > div + div { border-left: 1px solid var(--muted-rule); }
@@ -140,6 +142,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .price-table th, .price-table td { padding: 14px 0; border-bottom: 1px solid var(--muted-rule); vertical-align: top; }
 .price-table th { font-weight: 500; text-align: left; padding-right: 15px; }
 .price-table td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.creation-prices td { font-weight: 600; }
 .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
 .price-note { font-size: .84rem; margin: 18px 0 20px; line-height: 1.7; }
 .faq-list { border-top: 1px solid var(--rule); }

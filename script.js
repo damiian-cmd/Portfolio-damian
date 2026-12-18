@@ -1,10 +1,5 @@
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
-const serviceSelect = document.querySelector("#service-select");
-const quoteForm = document.querySelector("#quote-form");
-const quoteMessage = document.querySelector("#quote-message");
-const clientName = document.querySelector("#client-name");
-const clientProject = document.querySelector("#client-project");
 
 function closeMenu() {
   menuButton.setAttribute("aria-expanded", "false");
@@ -25,46 +20,58 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-document.querySelectorAll("[data-service]").forEach((link) => {
-  link.addEventListener("click", () => {
-    serviceSelect.value = link.dataset.service;
-  });
-});
-
-[clientName, clientProject].forEach((field) => {
-  field.addEventListener("input", () => field.setCustomValidity(""));
-});
-
-quoteForm.addEventListener("submit", (event) => {
-  const requiredFields = [clientName, clientProject];
-  const emptyField = requiredFields.find((field) => !field.value.trim());
-  if (emptyField) {
-    event.preventDefault();
-    emptyField.setCustomValidity("Completá este campo para continuar.");
-    emptyField.reportValidity();
-    return;
+const quoteForm = document.querySelector("#quote-form");
+if (quoteForm) {
+  const serviceSelect = document.querySelector("#service-select");
+  const quoteMessage = document.querySelector("#quote-message");
+  const clientName = document.querySelector("#client-name");
+  const clientProject = document.querySelector("#client-project");
+  const requestedService = new URLSearchParams(window.location.search).get("servicio");
+  if (requestedService && [...serviceSelect.options].some((option) => option.value === requestedService)) {
+    serviceSelect.value = requestedService;
   }
 
-  const fields = [
-    ["Nombre", clientName.value],
-    ["Negocio", document.querySelector("#client-business").value],
-    ["Servicio", serviceSelect.value],
-    ["Web actual", document.querySelector("#client-website").value],
-    ["Plazo estimado", document.querySelector("#client-timeline").value],
-  ];
-  const details = fields
-    .filter(([, value]) => value.trim())
-    .map(([label, value]) => `${label}: ${value.trim()}`);
+  document.querySelectorAll("[data-service]").forEach((link) => {
+    link.addEventListener("click", () => {
+      serviceSelect.value = link.dataset.service;
+    });
+  });
 
-  quoteMessage.value = [
-    "Hola Damián, quiero solicitar un presupuesto.",
-    "",
-    ...details,
-    "",
-    "Detalles del proyecto:",
-    clientProject.value.trim(),
-  ].join("\n");
-});
+  [clientName, clientProject].forEach((field) => {
+    field.addEventListener("input", () => field.setCustomValidity(""));
+  });
+
+  quoteForm.addEventListener("submit", (event) => {
+    const requiredFields = [clientName, clientProject];
+    const emptyField = requiredFields.find((field) => !field.value.trim());
+    if (emptyField) {
+      event.preventDefault();
+      emptyField.setCustomValidity("Completá este campo para continuar.");
+      emptyField.reportValidity();
+      return;
+    }
+
+    const fields = [
+      ["Nombre", clientName.value],
+      ["Negocio", document.querySelector("#client-business").value],
+      ["Servicio", serviceSelect.value],
+      ["Web actual", document.querySelector("#client-website").value],
+      ["Plazo estimado", document.querySelector("#client-timeline").value],
+    ];
+    const details = fields
+      .filter(([, value]) => value.trim())
+      .map(([label, value]) => `${label}: ${value.trim()}`);
+
+    quoteMessage.value = [
+      "Hola Damián, quiero solicitar un presupuesto.",
+      "",
+      ...details,
+      "",
+      "Detalles del proyecto:",
+      clientProject.value.trim(),
+    ].join("\n");
+  });
+}
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -82,9 +89,11 @@ function refreshItalicaPreview() {
   snapshot.src = `${snapshotUrl}?v=${cacheVersion}`;
 }
 
-refreshItalicaPreview();
-setInterval(refreshItalicaPreview, 5 * 60 * 1000);
-document.addEventListener("visibilitychange", refreshItalicaPreview);
+if (italicaPreview) {
+  refreshItalicaPreview();
+  setInterval(refreshItalicaPreview, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", refreshItalicaPreview);
+}
 
 const siteHeader = document.querySelector(".site-header");
 
