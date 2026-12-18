@@ -1,0 +1,46 @@
+name: Actualizar vista de Itálica 3D
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/actualizar-italica.yml"
+      - "scripts/capturar-italica.cjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captura-italica
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+      - name: Instalar navegador
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Capturar sitio público
+        run: node scripts/capturar-italica.cjs
+      - name: Actualizar imagen del portafolio
+        run: |
+          if git diff --quiet -- italica3d-actual.jpg; then
+            echo "La imagen no cambió."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add italica3d-actual.jpg
+          git commit -m "Actualizar vista de Itálica 3D"
+          git pull --rebase origin main
+          git push origin HEAD:main

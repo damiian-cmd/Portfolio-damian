@@ -41,3 +41,21 @@ document.querySelectorAll("[data-service]").forEach((link) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const italicaPreview = document.querySelector("#italica-preview");
+const snapshotUrl = "https://raw.githubusercontent.com/damiian-cmd/Portfolio-damian/main/italica3d-actual.jpg";
+
+function refreshItalicaPreview() {
+  if (!italicaPreview || document.visibilityState === "hidden") return;
+
+  const snapshot = new Image();
+  snapshot.addEventListener("load", () => {
+    italicaPreview.src = snapshot.src;
+  }, { once: true });
+  const cacheVersion = Math.floor(Date.now() / (5 * 60 * 1000));
+  snapshot.src = `${snapshotUrl}?v=${cacheVersion}`;
+}
+
+refreshItalicaPreview();
+setInterval(refreshItalicaPreview, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", refreshItalicaPreview);
