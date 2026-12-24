@@ -107,6 +107,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .offer-card:hover { background: #f3ebda; }
 .offer-card h3 { font: 400 clamp(1.5rem, 2.25vw, 2.2rem)/1.2 var(--serif); letter-spacing: -.035em; }
 .offer-card > p { max-width: 54ch; }
+.package-followup { width: 100%; padding-top: 12px; border-top: 1px solid var(--muted-rule); font-size: .91rem; }
+.package-followup > strong { display: block; margin-bottom: 4px; }
+.package-followup a { text-decoration: underline; text-underline-offset: 3px; }
 .offer-card .text-link { margin-top: auto; }
 .offer-card .case-features { margin-bottom: 10px; }
 .plan-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
