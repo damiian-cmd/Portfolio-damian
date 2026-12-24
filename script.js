@@ -55,6 +55,8 @@ if (quoteForm) {
       ["Nombre", clientName.value],
       ["Negocio", document.querySelector("#client-business").value],
       ["Servicio", serviceSelect.value],
+      ["Servicios adicionales", [...quoteForm.querySelectorAll(".quote-extras input:checked")]
+        .map((input) => input.value).join(", ")],
       ["Web actual", document.querySelector("#client-website").value],
       ["Plazo estimado", document.querySelector("#client-timeline").value],
     ];
@@ -113,8 +115,8 @@ updateScrollProgress();
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   const targets = document.querySelectorAll(
-    ".section-heading, .section-top, .service, .project-preview, .project-details, .case-study article, .about-content, " +
-    ".method-list article, .pricing-content, .faq-list details, .contact-inner > div"
+    ".section-heading, .section-top, .offer-card, .plan-callout, .project-preview, .project-details, .case-study article, " +
+    ".about-content, .method-list article, .pricing-content, .faq-list details, .contact-inner > div"
   );
 
   const observer = new IntersectionObserver((entries) => {

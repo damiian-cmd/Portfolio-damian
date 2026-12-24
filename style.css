@@ -87,20 +87,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .benefit-mark { font-family: var(--serif); font-size: 1.25rem; line-height: 1; }
 
 .section { padding: 78px 0; border-bottom: 1px solid var(--rule); }
-.services, .about, .method, .pricing, .faq { display: grid; grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); gap: clamp(40px, 6.5vw, 108px); }
+.about, .method, .pricing, .faq { display: grid; grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); gap: clamp(40px, 6.5vw, 108px); }
 .section-heading > .eyebrow, .section-top .eyebrow { margin-bottom: 19px; }
 .section-heading > p:not(.eyebrow) { font-size: 1rem; line-height: 1.65; max-width: 320px; margin-top: 21px; }
-.service-list { border-top: 1px solid var(--rule); }
-.service { display: grid; grid-template-columns: 36px 1fr 34px; align-items: start; gap: 16px; padding: 23px 0; border-bottom: 1px solid var(--muted-rule); }
-.service:last-child { border-bottom: 1px solid var(--rule); }
-.service-number { font-family: var(--serif); font-size: 1.25rem; font-style: italic; line-height: 1.4; }
-.service h3 { font-size: clamp(1.14rem, 1.48vw, 1.32rem); font-weight: 700; margin-bottom: 8px; }
-.service p { font-size: .94rem; line-height: 1.65; }
-.service-example { font-family: var(--serif); font-style: italic; margin-top: 6px; }
-.arrow-link { font-size: 1.23rem; display: flex; justify-content: center; align-items: center; border: 1px solid var(--muted-rule); aspect-ratio: 1; transition: background .18s, color .18s, transform .28s var(--ease); }
-.arrow-link:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 
 .section-top { margin-bottom: 28px; }
+.commercial-hero h1, .pricing-hero h1 { white-space: normal; }
+.commercial-hero h1 { font-size: clamp(3rem, 5.25vw, 5.65rem); }
+.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--muted-rule); background: var(--muted-rule); }
+.package-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.offer-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(21px, 3.5vw, 48px); background: var(--paper); transition: background .25s ease; }
+.offer-card:hover { background: #f3ebda; }
+.offer-card h3 { font: 400 clamp(1.5rem, 2.25vw, 2.2rem)/1.2 var(--serif); letter-spacing: -.035em; }
+.offer-card > p { max-width: 54ch; }
+.offer-card .text-link { margin-top: auto; }
+.offer-card .case-features { margin-bottom: 10px; }
+.plan-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.plan-callout p { max-width: 66ch; margin-top: 14px; }
+.plan-callout .button { flex-shrink: 0; }
 .project-card { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(30px, 5vw, 72px); align-items: center; }
 .project-preview { min-width: 0; overflow: hidden; border: 1px solid var(--muted-rule); background: #eee6d5; }
 .preview-bar { min-height: 42px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; background: var(--paper); border-bottom: 1px solid var(--muted-rule); font-size: .76rem; line-height: 1.4; font-weight: 500; }
@@ -137,23 +141,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .method-list article:last-child { border-bottom: 1px solid var(--rule); }
 .method-list h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.05vw, 1.85rem); font-style: italic; margin-bottom: 10px; }
 .method-list p { font-size: 1rem; line-height: 1.7; }
-.price-label { margin-bottom: 10px; font-size: .85rem; }
-.price-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: .96rem; }
-.price-table th, .price-table td { padding: 14px 0; border-bottom: 1px solid var(--muted-rule); vertical-align: top; }
-.price-table th { font-weight: 500; text-align: left; padding-right: 15px; }
-.price-table td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.creation-prices td { font-weight: 600; }
-.price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
+
 .price-note { font-size: .84rem; margin: 18px 0 20px; line-height: 1.7; }
 .monthly-common { border-top: 1px solid var(--muted-rule); padding-top: 19px; margin-top: 26px; max-width: 320px; }
 .monthly-common h3 { font-size: .96rem; margin-bottom: 9px; }
 .monthly-common ul { margin: 0; padding-left: 18px; color: var(--body); font-size: .9rem; line-height: 1.7; }
 .monthly-plans { border-top: 1px solid var(--rule); }
-.monthly-plan { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--muted-rule); }
+.monthly-plan { padding: 20px 0; border-bottom: 1px solid var(--muted-rule); }
 .monthly-plan:last-child { border-bottom-color: var(--rule); }
-.monthly-plan h3 { font-size: 1.04rem; font-weight: 700; line-height: 1.4; }
-.monthly-price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: .97rem; font-weight: 600; color: var(--ink); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.monthly-scope { grid-column: 1; font-size: .91rem; line-height: 1.6; }
+.monthly-plan h3 { font-size: 1.08rem; margin-bottom: 6px; }
+
 .faq-list { border-top: 1px solid var(--rule); }
 .faq-list details { border-bottom: 1px solid var(--muted-rule); }
 .faq-list details:last-child { border-bottom: 1px solid var(--rule); }
@@ -180,6 +177,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .quote-form textarea { resize: vertical; min-height: 110px; }
 .quote-form input:focus-visible, .quote-form textarea:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 .contact-actions option { color: var(--ink); background: var(--paper); }
+.quote-extras { margin: 0; padding: 0; border: 0; min-width: 0; }
+.quote-extras legend { padding: 0; font-size: .84rem; font-weight: 600; }
+.quote-extras legend span { font-size: .76rem; font-weight: 400; color: #c9d0d8; }
+.quote-choices { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+.quote-choices label { display: inline-flex; align-items: center; gap: 7px; min-height: 33px; font-weight: 400; }
+.quote-choices input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--paper); cursor: pointer; }
 .quote-form .button { width: 100%; margin-top: 2px; }
 .contact .form-note { color: #c9d0d8; font-size: .78rem; line-height: 1.5; }
 .button-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -209,14 +212,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .reveal-waiting { opacity: 0; transform: translateY(24px); }
 .reveal-waiting:focus-within { opacity: 1; transform: none; }
 .reveal-visible { animation: rise-in .75s var(--ease) both; }
-.service.reveal-visible:nth-child(even), .case-study article.reveal-visible:nth-child(even), .method-list article.reveal-visible:nth-child(even), .faq-list details.reveal-visible:nth-child(even) { animation-delay: .085s; }
+
 .faq-list details[open] p { animation: detail-in .35s var(--ease) both; }
 
 @media (hover: hover) and (pointer: fine) {
   .brand:hover .brand-symbol { transform: translateY(-2px); }
   .button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(16, 39, 68, .09); }
   .button:hover span, .text-link:hover span { transform: translate(2px, -2px); }
-  .arrow-link:hover { transform: translate(2px, -2px); }
+
   .preview-image:hover img { transform: scale(1.025); }
 }
 
@@ -253,16 +256,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .benefits > div { justify-content: flex-start; padding: 12px 0; font-size: .85rem; }
   .benefits > div + div { border-left: 0; border-top: 1px solid var(--muted-rule); }
   .section { padding: 49px 0; }
-  .services, .about, .method, .pricing, .faq { grid-template-columns: 1fr; gap: 28px; }
+  .commercial-hero h1 { font-size: clamp(2.55rem, 8.2vw, 4.4rem); }
+  .offer-grid, .package-grid { grid-template-columns: 1fr; }
+  .plan-callout { align-items: flex-start; flex-direction: column; }
+  .plan-callout .button { max-width: 100%; }
+  .about, .method, .pricing, .faq { grid-template-columns: 1fr; gap: 28px; }
   h2 { font-size: clamp(2.5rem, 7.8vw, 3.6rem); }
   .section-heading > p:not(.eyebrow) { max-width: 100%; margin-top: 12px; }
   .section-heading > .eyebrow, .section-top .eyebrow { margin-bottom: 12px; }
   .section-heading h2 br { display: none; }
   .section-heading h2 em::before { content: " "; }
-  .service { gap: 9px; grid-template-columns: 28px 1fr 29px; padding: 18px 0; }
-  .service h3 { font-size: 1.08rem; }
-  .service p { font-size: .88rem; }
-  .service-number { font-size: 1.13rem; }
+
   .section-top { margin-bottom: 22px; }
   .project-card { gap: 16px; }
   .project-type { margin-top: 0; }
@@ -276,11 +280,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .quote-form input, .quote-form select, .quote-form textarea { font-size: 1rem; }
   .contact h2 { font-size: clamp(2.8rem, 9vw, 4rem); }
   .site-footer { flex-direction: column; align-items: flex-start; gap: 9px; padding: 22px 0; }
-  .price-table { font-size: .83rem; }
-  .price-table th { padding-right: 9px; }
+
   .monthly-common { margin-top: 18px; padding-top: 15px; max-width: none; }
-  .monthly-plan { grid-template-columns: 1fr; gap: 8px; padding: 17px 0; }
-  .monthly-price { grid-column: 1; grid-row: auto; text-align: left; }
+
   .monthly-plan h3 { font-size: 1.03rem; }
 }
 @media (max-width: 360px) {
@@ -290,7 +292,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .brand-symbol { width: 32px; height: 32px; font-size: 1rem; }
   .brand-name { font-size: .99rem; }
   .brand-tagline { font-size: .5rem; }
-  .price-table { font-size: .76rem; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
