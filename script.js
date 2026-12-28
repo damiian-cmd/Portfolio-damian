@@ -77,24 +77,30 @@ if (quoteForm) {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-const italicaPreview = document.querySelector("#italica-preview");
-const snapshotUrl = "https://raw.githubusercontent.com/damiian-cmd/Portfolio-damian/main/italica3d-actual.jpg";
+const projectPreviews = document.querySelectorAll("img[data-snapshot]");
+const snapshotBase = "https://raw.githubusercontent.com/damiian-cmd/Portfolio-damian/main/";
+const snapshotRefreshInterval = 5 * 60 * 1000;
 
-function refreshItalicaPreview() {
-  if (!italicaPreview || document.visibilityState === "hidden") return;
+function refreshProjectPreviews() {
+  if (document.visibilityState === "hidden") return;
 
-  const snapshot = new Image();
-  snapshot.addEventListener("load", () => {
-    italicaPreview.src = snapshot.src;
-  }, { once: true });
-  const cacheVersion = Math.floor(Date.now() / (5 * 60 * 1000));
-  snapshot.src = `${snapshotUrl}?v=${cacheVersion}`;
+  const cacheVersion = Math.floor(Date.now() / snapshotRefreshInterval);
+  projectPreviews.forEach((preview) => {
+    const url = `${snapshotBase}${preview.dataset.snapshot}?v=${cacheVersion}`;
+    if (preview.src === url) return;
+
+    const snapshot = new Image();
+    snapshot.addEventListener("load", () => {
+      preview.src = url;
+    }, { once: true });
+    snapshot.src = url;
+  });
 }
 
-if (italicaPreview) {
-  refreshItalicaPreview();
-  setInterval(refreshItalicaPreview, 5 * 60 * 1000);
-  document.addEventListener("visibilitychange", refreshItalicaPreview);
+if (projectPreviews.length) {
+  refreshProjectPreviews();
+  setInterval(refreshProjectPreviews, snapshotRefreshInterval);
+  document.addEventListener("visibilitychange", refreshProjectPreviews);
 }
 
 const siteHeader = document.querySelector(".site-header");
@@ -130,24 +136,24 @@ hero.addEventListener("pointerleave", () => {
   hero.style.removeProperty("--art-y");
 });
 
-const tiltSurface = document.querySelector("[data-tilt]");
+document.querySelectorAll("[data-tilt]").forEach((tiltSurface) => {
+  tiltSurface.addEventListener("pointermove", (event) => {
+    if (!motionPointer.matches || event.pointerType !== "mouse") return;
+    const bounds = tiltSurface.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width;
+    const vertical = (event.clientY - bounds.top) / bounds.height;
+    tiltSurface.style.setProperty("--tilt-x", `${(0.5 - vertical) * 13}deg`);
+    tiltSurface.style.setProperty("--tilt-y", `${(horizontal - 0.5) * 17}deg`);
+    tiltSurface.style.setProperty("--tilt-lift", "14px");
+    tiltSurface.style.setProperty("--tilt-light", "1");
+    tiltSurface.style.setProperty("--light-x", `${horizontal * 100}%`);
+    tiltSurface.style.setProperty("--light-y", `${vertical * 100}%`);
+  });
 
-tiltSurface.addEventListener("pointermove", (event) => {
-  if (!motionPointer.matches || event.pointerType !== "mouse") return;
-  const bounds = tiltSurface.getBoundingClientRect();
-  const horizontal = (event.clientX - bounds.left) / bounds.width;
-  const vertical = (event.clientY - bounds.top) / bounds.height;
-  tiltSurface.style.setProperty("--tilt-x", `${(0.5 - vertical) * 13}deg`);
-  tiltSurface.style.setProperty("--tilt-y", `${(horizontal - 0.5) * 17}deg`);
-  tiltSurface.style.setProperty("--tilt-lift", "14px");
-  tiltSurface.style.setProperty("--tilt-light", "1");
-  tiltSurface.style.setProperty("--light-x", `${horizontal * 100}%`);
-  tiltSurface.style.setProperty("--light-y", `${vertical * 100}%`);
-});
-
-tiltSurface.addEventListener("pointerleave", () => {
-  ["--tilt-x", "--tilt-y", "--tilt-lift", "--tilt-light", "--light-x", "--light-y"].forEach((property) => {
-    tiltSurface.style.removeProperty(property);
+  tiltSurface.addEventListener("pointerleave", () => {
+    ["--tilt-x", "--tilt-y", "--tilt-lift", "--tilt-light", "--light-x", "--light-y"].forEach((property) => {
+      tiltSurface.style.removeProperty(property);
+    });
   });
 });
 

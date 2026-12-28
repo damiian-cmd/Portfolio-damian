@@ -1,4 +1,4 @@
-name: Actualizar vista de Itálica 3D
+name: Actualizar vistas del portafolio
 
 on:
   schedule:
@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/actualizar-italica.yml"
       - "scripts/capturar-italica.cjs"
+      - "scripts/capturar-nph.cjs"
 
 permissions:
   contents: write
@@ -30,17 +31,26 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
           npx playwright install --with-deps chromium
-      - name: Capturar sitio público
+      - name: Capturar Itálica 3D
+        id: italica
+        continue-on-error: true
         run: node scripts/capturar-italica.cjs
-      - name: Actualizar imagen del portafolio
+      - name: Capturar NPH Fotografía
+        id: nph
+        continue-on-error: true
+        run: node scripts/capturar-nph.cjs
+      - name: Publicar las capturas actualizadas
         run: |
-          if git diff --quiet -- italica3d-actual.jpg; then
-            echo "La imagen no cambió."
+          if git diff --quiet -- italica3d-actual.jpg nph-fotografia.jpg; then
+            echo "Las imágenes no cambiaron."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add italica3d-actual.jpg
-          git commit -m "Actualizar vista de Itálica 3D"
+          git add italica3d-actual.jpg nph-fotografia.jpg
+          git commit -m "Actualizar vistas del portafolio"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Informar si falló alguna captura
+        if: steps.italica.outcome == 'failure' || steps.nph.outcome == 'failure'
+        run: exit 1
