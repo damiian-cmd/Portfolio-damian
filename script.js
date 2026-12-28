@@ -113,10 +113,26 @@ document.querySelectorAll(".faq-list details").forEach((question) => {
 });
 updateScrollProgress();
 
+const hero = document.querySelector(".hero");
+const motionPointer = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+
+hero.addEventListener("pointermove", (event) => {
+  if (!motionPointer.matches || event.pointerType !== "mouse") return;
+  const bounds = hero.getBoundingClientRect();
+  const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+  hero.style.setProperty("--art-x", `${horizontal * -18}px`);
+  hero.style.setProperty("--art-y", `${vertical * -14}px`);
+});
+
+hero.addEventListener("pointerleave", () => {
+  hero.style.removeProperty("--art-x");
+  hero.style.removeProperty("--art-y");
+});
+
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   const targets = document.querySelectorAll(
-    ".section-heading, .section-top, .offer-card, .plan-callout, .project-preview, .project-details, .case-study article, " +
-    ".about-content, .method-list article, .pricing-content, .faq-list details, .contact-inner > div"
+    ".section-heading, .project-card, .service-card, .about-card, .process-card, .faq-list, .contact-intro"
   );
 
   const observer = new IntersectionObserver((entries) => {
