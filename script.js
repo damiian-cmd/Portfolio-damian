@@ -130,10 +130,30 @@ hero.addEventListener("pointerleave", () => {
   hero.style.removeProperty("--art-y");
 });
 
+const tiltSurface = document.querySelector("[data-tilt]");
+
+tiltSurface.addEventListener("pointermove", (event) => {
+  if (!motionPointer.matches || event.pointerType !== "mouse") return;
+  const bounds = tiltSurface.getBoundingClientRect();
+  const horizontal = (event.clientX - bounds.left) / bounds.width;
+  const vertical = (event.clientY - bounds.top) / bounds.height;
+  tiltSurface.style.setProperty("--tilt-x", `${(0.5 - vertical) * 13}deg`);
+  tiltSurface.style.setProperty("--tilt-y", `${(horizontal - 0.5) * 17}deg`);
+  tiltSurface.style.setProperty("--tilt-lift", "14px");
+  tiltSurface.style.setProperty("--tilt-light", "1");
+  tiltSurface.style.setProperty("--light-x", `${horizontal * 100}%`);
+  tiltSurface.style.setProperty("--light-y", `${vertical * 100}%`);
+});
+
+tiltSurface.addEventListener("pointerleave", () => {
+  ["--tilt-x", "--tilt-y", "--tilt-lift", "--tilt-light", "--light-x", "--light-y"].forEach((property) => {
+    tiltSurface.style.removeProperty(property);
+  });
+});
+
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const targets = document.querySelectorAll(
-    ".section-heading, .project-card, .service-card, .about-card, .process-card, .faq-list, .contact-intro"
-  );
+  const animatedPanels = CSS.supports("animation-timeline: view()") ? "" : ", [data-scroll-panel]";
+  const targets = document.querySelectorAll(".section-heading, .contact-intro" + animatedPanels);
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
