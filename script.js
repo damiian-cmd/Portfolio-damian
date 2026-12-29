@@ -132,18 +132,35 @@ updateScrollProgress();
 
 const sectionStack = document.querySelector(".section-stack");
 const stackPanels = [...sectionStack.querySelectorAll(":scope > [data-scroll-panel]")];
+const stackContents = stackPanels.map((panel) => panel.querySelector(".stack-content"));
+const stackAnchors = stackPanels.map((panel) => panel.previousElementSibling);
 const stackEdges = sectionStack.querySelector(".stack-edges");
-const mobileStackEdges = siteHeader.querySelector(".mobile-stack-edges");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const topNavigation = window.matchMedia("(max-width: 1100px)");
 const panelTops = [];
+const panelTravel = [];
 let edgeTop = 4;
 let stackFrame = 0;
+
+function updatePanelContent() {
+  if (!topNavigation.matches) return;
+
+  const offsets = stackAnchors.map((anchor, index) =>
+    Math.max(0, Math.min(panelTravel[index], panelTops[index] - anchor.getBoundingClientRect().top))
+  );
+  stackPanels.forEach((panel, index) => {
+    const offset = `${-Math.round(offsets[index])}px`;
+    if (panel.style.getPropertyValue("--stack-content-offset") !== offset) {
+      panel.style.setProperty("--stack-content-offset", offset);
+    }
+  });
+}
 
 function updateStackEdges() {
   stackFrame = 0;
   if (reducedMotion.matches) return;
 
+  updatePanelContent();
   const panels = stackPanels.map((panel) => panel.getBoundingClientRect());
   const contactBounds = panels[panels.length - 1];
   if (contactBounds.top >= window.innerHeight || contactBounds.bottom <= edgeTop) {
@@ -182,10 +199,8 @@ function updateStackEdges() {
   }
 
   const hiddenEdges = expectedEdges - visibleEdges;
-  [stackEdges, mobileStackEdges].forEach((edges) => {
-    if (hiddenEdges) edges.dataset.depth = String(hiddenEdges);
-    else edges.removeAttribute("data-depth");
-  });
+  if (hiddenEdges) stackEdges.dataset.depth = String(hiddenEdges);
+  else stackEdges.removeAttribute("data-depth");
 }
 
 function queueStackEdges() {
@@ -196,43 +211,67 @@ function sizeSectionStack() {
   if (reducedMotion.matches) {
     if (!sectionStack.hasAttribute("data-stacking")) return;
     sectionStack.removeAttribute("data-stacking");
+    sectionStack.removeAttribute("data-windowed");
     stackEdges.removeAttribute("data-depth");
-    mobileStackEdges.removeAttribute("data-depth");
     stackPanels.forEach((panel) => panel.removeAttribute("data-stack-peek"));
     return;
   }
 
-  const headerHeight = topNavigation.matches ? siteHeader.offsetHeight : 0;
-  const start = headerHeight ? headerHeight + 10 : 20;
-  const step = headerHeight ? 14 : 36;
-  const pause = headerHeight ? 60 : 115;
+  const compact = topNavigation.matches;
+  const headerHeight = compact ? siteHeader.offsetHeight : 0;
+  const start = headerHeight + 20;
+  const step = compact ? Math.max(6, Math.min(36, Math.floor((window.innerHeight - start - 240) / (stackPanels.length - 1)))) : 36;
+  const pause = 115;
   edgeTop = headerHeight + 4;
   sectionStack.style.setProperty("--stack-edge-top", `${edgeTop}px`);
+  sectionStack.setAttribute("data-stacking", "");
+  sectionStack.toggleAttribute("data-windowed", compact);
 
   stackPanels.forEach((panel, index) => {
     const desiredTop = start + index * step;
-    const visibleTop = window.innerHeight - panel.offsetHeight - 16;
-    const top = Math.min(desiredTop, visibleTop);
+    const top = compact ? desiredTop : Math.min(desiredTop, window.innerHeight - panel.offsetHeight - 16);
     panelTops[index] = top;
     panel.style.setProperty("--stack-top", `${top}px`);
     panel.style.setProperty("--stack-layer", String(index + 1));
 
-    const nextAnchor = stackPanels[index + 1]?.previousElementSibling;
+    let travel = 0;
+    if (compact) {
+      const chrome = panel.offsetHeight - panel.querySelector(".stack-window").offsetHeight;
+      const windowHeight = Math.max(78, window.innerHeight - top - chrome - 16);
+      panel.style.setProperty("--stack-window-height", `${windowHeight}px`);
+      travel = Math.max(0, stackContents[index].offsetHeight - windowHeight);
+    }
+    panelTravel[index] = travel;
+
+    const nextAnchor = stackAnchors[index + 1];
     if (nextAnchor) {
-      nextAnchor.style.setProperty("--stack-gap", `${pause + step}px`);
+      nextAnchor.style.setProperty("--stack-gap", `${pause + step + travel}px`);
     } else {
-      const tail = Math.max(90, window.innerHeight - panel.offsetHeight - top + 65);
+      const tail = Math.max(90, window.innerHeight - panel.offsetHeight - top + 65) + travel;
       sectionStack.style.setProperty("--stack-tail", `${tail}px`);
     }
   });
 
-  sectionStack.setAttribute("data-stacking", "");
   queueStackEdges();
+}
+
+function scrollToStackTarget() {
+  if (!sectionStack.hasAttribute("data-windowed")) return;
+  const target = document.getElementById(window.location.hash.slice(1));
+  const index = stackPanels.indexOf(target?.closest("[data-scroll-panel]"));
+  if (index < 0 || panelTravel[index] <= 0) return;
+
+  const contentOffset = target.getBoundingClientRect().top - stackContents[index].getBoundingClientRect().top - 8;
+  const travel = Math.max(0, Math.min(panelTravel[index], contentOffset));
+  const naturalTop = stackAnchors[index].getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: naturalTop - panelTops[index] + travel, behavior: "instant" });
 }
 
 sizeSectionStack();
 window.addEventListener("scroll", queueStackEdges, { passive: true });
 window.addEventListener("resize", sizeSectionStack);
+window.addEventListener("hashchange", scrollToStackTarget);
+window.addEventListener("load", scrollToStackTarget, { once: true });
 reducedMotion.addEventListener?.("change", sizeSectionStack);
 sectionStack.addEventListener("animationend", queueStackEdges);
 sectionStack.addEventListener("focusin", queueStackEdges);
@@ -240,6 +279,7 @@ sectionStack.addEventListener("focusout", queueStackEdges);
 if ("ResizeObserver" in window) {
   const stackObserver = new ResizeObserver(sizeSectionStack);
   stackPanels.forEach((panel) => stackObserver.observe(panel));
+  stackContents.forEach((content) => stackObserver.observe(content));
 }
 
 const motionPointer = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
