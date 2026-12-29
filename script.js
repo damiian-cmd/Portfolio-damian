@@ -17,7 +17,13 @@ navigation.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key !== "Escape" || !navigation.classList.contains("is-open")) return;
+  closeMenu();
+  menuButton.focus();
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#navigation, .menu-button") && navigation.classList.contains("is-open")) closeMenu();
 });
 
 const quoteForm = document.querySelector("#quote-form");
@@ -122,15 +128,15 @@ updateScrollProgress();
 const sectionStack = document.querySelector(".section-stack");
 const stackPanels = [...sectionStack.querySelectorAll(":scope > [data-scroll-panel]")];
 const stackEdges = sectionStack.querySelector(".stack-edges");
-const compactStack = window.matchMedia("(max-width: 1100px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const desktopStack = window.matchMedia("(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const panelTops = [];
 let edgeTop = 4;
 let stackFrame = 0;
 
 function updateStackEdges() {
   stackFrame = 0;
-  if (reducedMotion.matches) return;
+  if (!desktopStack.matches) return;
 
   const panels = stackPanels.map((panel) => panel.getBoundingClientRect());
   const activeIndex = panels.findLastIndex((panel, index) =>
@@ -172,14 +178,21 @@ function updateStackEdges() {
 }
 
 function queueStackEdges() {
-  if (!stackFrame) stackFrame = requestAnimationFrame(updateStackEdges);
+  if (desktopStack.matches && !stackFrame) stackFrame = requestAnimationFrame(updateStackEdges);
 }
 
 function sizeSectionStack() {
-  const start = compactStack.matches ? siteHeader.offsetHeight + 12 : 20;
-  const step = compactStack.matches ? 16 : 36;
-  const pause = compactStack.matches ? 72 : 115;
-  edgeTop = compactStack.matches ? siteHeader.offsetHeight + 3 : 4;
+  if (!desktopStack.matches) {
+    if (!sectionStack.hasAttribute("data-stacking")) return;
+    sectionStack.removeAttribute("data-stacking");
+    stackEdges.removeAttribute("data-depth");
+    stackPanels.forEach((panel) => panel.removeAttribute("data-stack-peek"));
+    return;
+  }
+
+  const start = 20;
+  const step = 36;
+  const pause = 115;
   sectionStack.style.setProperty("--stack-edge-top", `${edgeTop}px`);
 
   stackPanels.forEach((panel, index) => {
@@ -206,6 +219,7 @@ function sizeSectionStack() {
 sizeSectionStack();
 window.addEventListener("scroll", queueStackEdges, { passive: true });
 window.addEventListener("resize", sizeSectionStack);
+desktopStack.addEventListener?.("change", sizeSectionStack);
 sectionStack.addEventListener("animationend", queueStackEdges);
 if ("ResizeObserver" in window) {
   const stackObserver = new ResizeObserver(sizeSectionStack);
