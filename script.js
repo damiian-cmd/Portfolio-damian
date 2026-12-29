@@ -133,6 +133,7 @@ updateScrollProgress();
 const sectionStack = document.querySelector(".section-stack");
 const stackPanels = [...sectionStack.querySelectorAll(":scope > [data-scroll-panel]")];
 const stackEdges = sectionStack.querySelector(".stack-edges");
+const mobileStackEdges = siteHeader.querySelector(".mobile-stack-edges");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const topNavigation = window.matchMedia("(max-width: 1100px)");
 const panelTops = [];
@@ -181,11 +182,10 @@ function updateStackEdges() {
   }
 
   const hiddenEdges = expectedEdges - visibleEdges;
-  if (hiddenEdges) {
-    stackEdges.dataset.depth = String(hiddenEdges);
-  } else {
-    stackEdges.removeAttribute("data-depth");
-  }
+  [stackEdges, mobileStackEdges].forEach((edges) => {
+    if (hiddenEdges) edges.dataset.depth = String(hiddenEdges);
+    else edges.removeAttribute("data-depth");
+  });
 }
 
 function queueStackEdges() {
@@ -197,6 +197,7 @@ function sizeSectionStack() {
     if (!sectionStack.hasAttribute("data-stacking")) return;
     sectionStack.removeAttribute("data-stacking");
     stackEdges.removeAttribute("data-depth");
+    mobileStackEdges.removeAttribute("data-depth");
     stackPanels.forEach((panel) => panel.removeAttribute("data-stack-peek"));
     return;
   }
