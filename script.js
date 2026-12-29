@@ -28,6 +28,7 @@ document.addEventListener("click", (event) => {
 
 const quoteForm = document.querySelector("#quote-form");
 if (quoteForm) {
+  const contactPanel = quoteForm.closest(".contact");
   const serviceSelect = document.querySelector("#service-select");
   const quoteMessage = document.querySelector("#quote-message");
   const clientName = document.querySelector("#client-name");
@@ -45,6 +46,10 @@ if (quoteForm) {
 
   [clientName, clientProject].forEach((field) => {
     field.addEventListener("input", () => field.setCustomValidity(""));
+  });
+
+  quoteForm.addEventListener("focusin", (event) => {
+    if (event.target.matches("input, select, textarea")) contactPanel.setAttribute("data-editing", "");
   });
 
   quoteForm.addEventListener("submit", (event) => {
@@ -129,22 +134,28 @@ const sectionStack = document.querySelector(".section-stack");
 const stackPanels = [...sectionStack.querySelectorAll(":scope > [data-scroll-panel]")];
 const stackEdges = sectionStack.querySelector(".stack-edges");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const desktopStack = window.matchMedia("(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const topNavigation = window.matchMedia("(max-width: 1100px)");
 const panelTops = [];
 let edgeTop = 4;
 let stackFrame = 0;
 
 function updateStackEdges() {
   stackFrame = 0;
-  if (!desktopStack.matches) return;
+  if (reducedMotion.matches) return;
 
   const panels = stackPanels.map((panel) => panel.getBoundingClientRect());
-  const activeIndex = panels.findLastIndex((panel, index) =>
-    panel.top <= Math.max(panelTops[index] + 2, edgeTop + 22) && panel.bottom > edgeTop + 22
-  );
-  const dockedIndex = panels.findLastIndex((panel, index) =>
-    panel.top <= panelTops[index] + 2 && panel.bottom > edgeTop + 22
-  );
+  const contactBounds = panels[panels.length - 1];
+  if (contactBounds.top >= window.innerHeight || contactBounds.bottom <= edgeTop) {
+    stackPanels[stackPanels.length - 1].removeAttribute("data-editing");
+  }
+  let activeIndex = -1;
+  let dockedIndex = -1;
+  panels.forEach((panel, index) => {
+    const limit = panelTops[index] + 2;
+    if (panel.bottom <= edgeTop + 22) return;
+    if (panel.top <= Math.max(limit, edgeTop + 22)) activeIndex = index;
+    if (panel.top <= limit) dockedIndex = index;
+  });
   const dockedTop = panels[dockedIndex]?.top ?? edgeTop;
   const visibleBottoms = panels.map((panel, index) => {
     const element = stackPanels[index];
@@ -178,11 +189,11 @@ function updateStackEdges() {
 }
 
 function queueStackEdges() {
-  if (desktopStack.matches && !stackFrame) stackFrame = requestAnimationFrame(updateStackEdges);
+  if (!reducedMotion.matches && !stackFrame) stackFrame = requestAnimationFrame(updateStackEdges);
 }
 
 function sizeSectionStack() {
-  if (!desktopStack.matches) {
+  if (reducedMotion.matches) {
     if (!sectionStack.hasAttribute("data-stacking")) return;
     sectionStack.removeAttribute("data-stacking");
     stackEdges.removeAttribute("data-depth");
@@ -190,9 +201,11 @@ function sizeSectionStack() {
     return;
   }
 
-  const start = 20;
-  const step = 36;
-  const pause = 115;
+  const headerHeight = topNavigation.matches ? siteHeader.offsetHeight : 0;
+  const start = headerHeight ? headerHeight + 10 : 20;
+  const step = headerHeight ? 14 : 36;
+  const pause = headerHeight ? 60 : 115;
+  edgeTop = headerHeight + 4;
   sectionStack.style.setProperty("--stack-edge-top", `${edgeTop}px`);
 
   stackPanels.forEach((panel, index) => {
@@ -219,8 +232,10 @@ function sizeSectionStack() {
 sizeSectionStack();
 window.addEventListener("scroll", queueStackEdges, { passive: true });
 window.addEventListener("resize", sizeSectionStack);
-desktopStack.addEventListener?.("change", sizeSectionStack);
+reducedMotion.addEventListener?.("change", sizeSectionStack);
 sectionStack.addEventListener("animationend", queueStackEdges);
+sectionStack.addEventListener("focusin", queueStackEdges);
+sectionStack.addEventListener("focusout", queueStackEdges);
 if ("ResizeObserver" in window) {
   const stackObserver = new ResizeObserver(sizeSectionStack);
   stackPanels.forEach((panel) => stackObserver.observe(panel));
