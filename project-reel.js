@@ -194,6 +194,7 @@ async function mountRibbon(section) {
   let inView = false;
   let pageActive = true;
   let pointer = null;
+  let touchSettling = false;
   let suppressPointerClick = false;
 
   function createCopy(project) {
@@ -342,8 +343,12 @@ async function mountRibbon(section) {
     if (!canDraw()) return;
     const dt = previousTime === null ? 0 : Math.min(0.05, (now - previousTime) / 1000);
     const difference = target - current;
-    if (motion.matches || Math.abs(difference) < unitsPerPixel * 0.04) current = target;
-    else current += difference * (1 - Math.exp(-7 * dt));
+    if (motion.matches || (pointer?.touch && pointer.dragging) || Math.abs(difference) < unitsPerPixel * 0.04) {
+      current = target;
+    } else {
+      current += difference * (1 - Math.exp(-(touchSettling ? 14 : 7) * dt));
+    }
+    if (current === target) touchSettling = false;
     draw();
     previousTime = current === target ? null : now;
     if (previousTime !== null) requestDraw();
@@ -377,15 +382,39 @@ async function mountRibbon(section) {
     requestDraw();
   }
 
-  function endPointer(event, throwMomentum) {
+  function settleTouch(gesture, event, completed) {
+    touchSettling = true;
+    if (!completed) {
+      target = current + wrap(projects[closestIndex(current)].center - current, length);
+      return;
+    }
+
+    const displacement = gesture.x - event.clientX;
+    const threshold = Math.min(64, Math.max(28, width * 0.12));
+    const flick = event.timeStamp - gesture.startedAt < 420 && Math.abs(displacement) >= 20;
+    target = gesture.startCenter;
+    if (!flick && Math.abs(displacement) < threshold) return;
+
+    const step = Math.sign(displacement);
+    const next = (gesture.startIndex + step + projects.length) % projects.length;
+    const delta = projects[next].center - projects[gesture.startIndex].center;
+    // A swipe advances one project in its own direction, including at the seam.
+    target += step * ((step * delta + length) % length);
+  }
+
+  function endPointer(event, completed) {
     if (pointer?.id !== event.pointerId) return;
-    const { dragging, delta, time } = pointer;
+    const gesture = pointer;
+    const { dragging, delta, time } = gesture;
     pointer = null;
     interactive.removeAttribute("data-dragging");
     if (interactive.hasPointerCapture(event.pointerId)) interactive.releasePointerCapture(event.pointerId);
     if (!dragging) return;
     suppressPointerClick = true;
-    if (throwMomentum && !motion.matches && event.timeStamp - time < 100) {
+    if (gesture.touch) {
+      settleTouch(gesture, event, completed);
+      requestDraw();
+    } else if (completed && !motion.matches && event.timeStamp - time < 100) {
       target += delta * unitsPerPixel * 6;
       requestDraw();
     }
@@ -403,18 +432,39 @@ async function mountRibbon(section) {
   }, { ...listeners, passive: false });
 
   interactive.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || !length) return;
     suppressPointerClick = false;
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, target, dragging: false, previous: 0 };
+    touchSettling = false;
+    const touch = event.pointerType === "touch";
+    pointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      target: touch ? current : target,
+      startedAt: event.timeStamp,
+      touch,
+      dragging: false,
+      previous: 0,
+    };
   }, listeners);
   interactive.addEventListener("pointermove", (event) => {
     if (pointer?.id !== event.pointerId) return;
     const dx = pointer.x - event.clientX;
     const dy = pointer.y - event.clientY;
     if (!pointer.dragging) {
-      if (Math.hypot(dx, dy) < 6) return;
+      if (Math.hypot(dx, dy) < (pointer.touch ? 8 : 6)) return;
+      if (pointer.touch && Math.abs(dy) > Math.abs(dx)) {
+        pointer = null;
+        suppressPointerClick = true;
+        return;
+      }
       pointer.dragging = true;
-      pointer.horizontal = Math.abs(dx) >= Math.abs(dy);
+      pointer.horizontal = pointer.touch || Math.abs(dx) >= Math.abs(dy);
+      if (pointer.touch) {
+        pointer.target = current;
+        pointer.startIndex = closestIndex(current);
+        pointer.startCenter = current + wrap(projects[pointer.startIndex].center - current, length);
+      }
       interactive.setPointerCapture(event.pointerId);
       interactive.setAttribute("data-dragging", "");
     }
@@ -427,7 +477,10 @@ async function mountRibbon(section) {
   }, listeners);
   interactive.addEventListener("pointerup", (event) => endPointer(event, true), listeners);
   interactive.addEventListener("pointercancel", (event) => endPointer(event, false), listeners);
-  interactive.addEventListener("lostpointercapture", (event) => endPointer(event, false), listeners);
+  interactive.addEventListener("lostpointercapture", (event) => {
+    // Touch initially captures on the card. Its loss during transfer isn't a cancellation.
+    if (event.target === interactive) endPointer(event, false);
+  }, listeners);
   interactive.addEventListener("pointerleave", (event) => {
     if (!pointer?.dragging) endPointer(event, false);
   }, listeners);
