@@ -35,7 +35,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-intro-active { overflow: visible; }
-  .logo-intro-active .logo-intro { display: none; }
-  .logo-intro-active .logo-header-art { visibility: visible; }
+  .logo-intro-active:not(.logo-intro-requested) { overflow: visible; }
+  .logo-intro-active:not(.logo-intro-requested) .logo-intro { display: none; }
+  .logo-intro-active:not(.logo-intro-requested) .logo-header-art { visibility: visible; }
 }

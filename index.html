@@ -8,7 +8,7 @@
   <title data-rotation="Damián Marchesin|Desarrollo web|Tiendas online">Damián Marchesin — Desarrollo web y tiendas online</title>
   <link rel="icon" href="favicon.svg?v=damian-avatar" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="logo-loader.css">
+  <link rel="stylesheet" href="logo-loader.css?v=ver-intro">
   <script>
     function redirectOldPortfolioLink() {
       if (location.hash !== "#proyectos") return false;
@@ -16,11 +16,14 @@
       return true;
     }
     window.addEventListener("hashchange", redirectOldPortfolioLink);
-    if (!redirectOldPortfolioLink() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("logo-intro-active");
+    const introRequested = new URLSearchParams(location.search).get("intro") === "1";
+    if (!redirectOldPortfolioLink() && (introRequested || !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      const root = document.documentElement;
+      root.classList.add("logo-intro-active");
+      root.classList.toggle("logo-intro-requested", introRequested);
       setTimeout(() => {
         if (!document.querySelector(".logo-intro[data-ready]")) {
-          document.documentElement.classList.remove("logo-intro-active");
+          root.classList.remove("logo-intro-active", "logo-intro-requested");
         }
       }, 7500);
     }
@@ -173,6 +176,6 @@
     </section>
   </main>
   <script src="script.js" defer></script>
-  <script src="logo-loader.js" defer></script>
+  <script src="logo-loader.js?v=ver-intro" defer></script>
 </body>
 </html>

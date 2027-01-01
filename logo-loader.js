@@ -56,8 +56,12 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let isPlaying = false;
 
+  function shouldReduceMotion() {
+    return motion.matches && !root.classList.contains("logo-intro-requested");
+  }
+
   function playIntro() {
-    if (motion.matches || isPlaying) return;
+    if (shouldReduceMotion() || isPlaying) return;
 
     isPlaying = true;
     root.classList.add("logo-intro-active");
@@ -85,7 +89,7 @@
     function finish() {
       stop();
       listeners.abort();
-      root.classList.remove("logo-intro-active");
+      root.classList.remove("logo-intro-active", "logo-intro-requested");
       logo.remove();
       intro.style.removeProperty("--intro-curtain");
       isPlaying = false;
@@ -132,7 +136,7 @@
     }
 
     function syncPlayback() {
-      if (motion.matches) finish();
+      if (shouldReduceMotion()) finish();
       else if (document.hidden) stop();
       else if (frame === null) frame = requestAnimationFrame(tick);
     }
