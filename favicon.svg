@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="5" fill="#3B2A20"/>
-  <text x="32" y="41" fill="#F3EADB" text-anchor="middle" font-family="Georgia, serif" font-size="27">DM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 144 144">
+  <rect y="-6" width="144" height="144" rx="30" fill="#fff"/>
+  <g xmlns="http://www.w3.org/2000/svg"><!-- Cabeza de contorno suavemente redondeado, sin boca, nariz ni barba. --><g fill="none" stroke="#18314E" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 59C22 54 15 59 15 69C15 78 21 84 30 84" /><path d="M114 59C122 54 129 59 129 69C129 78 123 84 114 84" /><path d="M30 55V77C30 105 49 121 72 121C95 121 114 105 114 77V55" /></g><!-- Cabello original: corto en los laterales y con ondas y mechones hacia delante. --><path fill="#18314E" d="M30 66C23 64 19 56 20 49C15 44 16 34 24 29C24 20 32 15 41 18C42 10 52 6 61 11C68 3 80 5 85 12C93 7 104 8 109 17C117 15 122 11 127 8Q128 19 118 28C129 29 133 39 128 47C131 57 123 64 114 66L111 54C108 48 104 45 100 42C97 48 91 50 84 47Q89 42 84 35C78 40 71 42 65 38C60 46 49 51 42 45L35 54Z" /><!-- Rasgos reconocibles: cejas ligeramente arqueadas y mirada tranquila. --><path d="M44 65Q52 61 60 65M84 65Q92 61 100 65" stroke="#18314E" stroke-width="3.5" stroke-linecap="round" fill="none" /><ellipse cx="53" cy="77" rx="4.7" ry="7.3" fill="#18314E" /><ellipse cx="91" cy="77" rx="4.7" ry="7.3" fill="#18314E" /><circle cx="24" cy="84" r="1.9" fill="#18314E" /></g>
 </svg>

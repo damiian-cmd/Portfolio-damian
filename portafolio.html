@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Proyectos de desarrollo web de Damián Marchesin.">
+  <title data-rotation="Portafolio|Damián Marchesin">Portafolio — Damián Marchesin</title>
+  <link rel="icon" href="favicon.svg?v=damian-avatar" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-reel.css">
+</head>
+<body class="portfolio-page">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Damián Marchesin, inicio">
+        <img class="logo-header-art" src="damian-avatar-logo.svg" width="398" height="132" alt="">
+      </a>
+      <a class="portfolio-home-link" href="index.html">Volver al Inicio</a>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <section class="project-reel" id="proyectos" aria-labelledby="portfolio-title">
+      <h1 class="project-reel__sr" id="portfolio-title">Portafolio</h1>
+      <div class="project-reel__stage">
+        <div class="project-reel__fallback">
+          <a href="https://italica3d.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web de Itálica 3D" data-project-name="Itálica 3D">
+            <img src="italica3d-actual.jpg" alt="Vista de la web de Itálica 3D" width="1280" height="720" decoding="async">
+          </a>
+          <a href="https://www.nphfotografia.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web de NPH Fotografía" data-project-name="NPH Fotografía">
+            <img src="nph-fotografia.jpg" alt="Vista de la portada y el portafolio de NPH Fotografía" width="1280" height="720" decoding="async">
+          </a>
+        </div>
+        <div class="project-reel__interactive" hidden>
+          <canvas class="project-reel__canvas" aria-hidden="true"></canvas>
+          <p class="project-reel__sr" id="project-reel-keys">Desplazá, arrastrá o usá las flechas para recorrer la cinta. Intro centra el proyecto enfocado o abre su web en otra pestaña si ya está centrado. Inicio vuelve al primero.</p>
+          <div class="project-reel__sr" role="status" data-reel-status></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+  <script type="module" src="project-reel.js"></script>
+</body>
+</html>

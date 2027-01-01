@@ -1,0 +1,41 @@
+.logo-intro { display: none; }
+
+.logo-intro-active { overflow: hidden; }
+
+.logo-intro-active .logo-header-art { visibility: hidden; }
+
+.logo-intro-active .logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.logo-intro::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  opacity: var(--intro-curtain, 1);
+  content: "";
+}
+
+.logo-intro__art {
+  display: block;
+  width: clamp(280px, 58vw, 620px);
+  max-width: 84vw;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 500px) {
+  .logo-intro__art { width: 84vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro-active { overflow: visible; }
+  .logo-intro-active .logo-intro { display: none; }
+  .logo-intro-active .logo-header-art { visibility: visible; }
+}

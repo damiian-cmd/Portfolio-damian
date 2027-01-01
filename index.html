@@ -3,289 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F3EADB">
-  <meta name="description" content="Damián Marchesin. Desarrollo web, tiendas online, automatización y campañas para negocios en Argentina.">
-  <title>Damián Marchesin — Desarrollo web y e-commerce</title>
-  <link rel="preload" href="fonts/inter.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="icon" href="favicon.svg?v=crema-cafe-terracota" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=crema-cafe-terracota">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Damián Marchesin. Desarrollo sitios web y tiendas online para negocios. Mirá mis proyectos o consultame por WhatsApp.">
+  <title data-rotation="Damián Marchesin|Desarrollo web|Tiendas online">Damián Marchesin — Desarrollo web y tiendas online</title>
+  <link rel="icon" href="favicon.svg?v=damian-avatar" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="logo-loader.css">
+  <script>
+    function redirectOldPortfolioLink() {
+      if (location.hash !== "#proyectos") return false;
+      location.replace("portafolio.html" + location.search);
+      return true;
+    }
+    window.addEventListener("hashchange", redirectOldPortfolioLink);
+    if (!redirectOldPortfolioLink() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("logo-intro-active");
+      setTimeout(() => {
+        if (!document.querySelector(".logo-intro[data-ready]")) {
+          document.documentElement.classList.remove("logo-intro-active");
+        }
+      }, 7500);
+    }
+  </script>
 </head>
 <body id="inicio">
+  <div class="logo-intro" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
   <header class="site-header">
     <div class="header-inner wrap">
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
       <a class="brand" href="#inicio" aria-label="Damián Marchesin, inicio">
-        <span class="brand-symbol" aria-hidden="true">DM</span>
-        <span class="brand-name">Damián Marchesin</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="398.14" height="132" viewBox="0 0 398.14 132" class="logo-header-art" aria-hidden="true" focusable="false">
+        <g id="damian-logo-artwork">
+        <g aria-label="Avatar ilustrado de Damian">
+          <!-- Cabeza de contorno suavemente redondeado, sin boca, nariz ni barba. -->
+          <g fill="none" stroke="#18314E" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 59C22 54 15 59 15 69C15 78 21 84 30 84"/>
+            <path d="M114 59C122 54 129 59 129 69C129 78 123 84 114 84"/>
+            <path d="M30 55V77C30 105 49 121 72 121C95 121 114 105 114 77V55"/>
+          </g>
+          <!-- Cabello original: corto en los laterales y con ondas y mechones hacia delante. -->
+          <path fill="#18314E" d="M30 66C23 64 19 56 20 49C15 44 16 34 24 29C24 20 32 15 41 18C42 10 52 6 61 11C68 3 80 5 85 12C93 7 104 8 109 17C117 15 122 11 127 8Q128 19 118 28C129 29 133 39 128 47C131 57 123 64 114 66L111 54C108 48 104 45 100 42C97 48 91 50 84 47Q89 42 84 35C78 40 71 42 65 38C60 46 49 51 42 45L35 54Z"/>
+          <!-- Rasgos reconocibles: cejas ligeramente arqueadas y mirada tranquila. -->
+          <path d="M44 65Q52 61 60 65M84 65Q92 61 100 65" stroke="#18314E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="53" cy="77" rx="4.7" ry="7.3" fill="#18314E"/>
+          <ellipse cx="91" cy="77" rx="4.7" ry="7.3" fill="#18314E"/>
+          <circle cx="24" cy="84" r="1.9" fill="#18314E"/>
+        </g>
+        <g transform="translate(148.348 46.208)" fill="#18314E">
+        <path d="M4.0120000000000005 0.23800000000000002Q3.3320000000000003 0.23800000000000002 2.992 -0.136Q2.652 -0.51 2.652 -1.1900000000000002V-15.368Q2.652 -16.048000000000002 2.992 -16.405Q3.3320000000000003 -16.762 3.978 -16.762Q4.6240000000000006 -16.762 4.981 -16.405Q5.338 -16.048000000000002 5.338 -15.368V-12.376000000000001L4.964 -12.852Q5.61 -14.756 7.055 -15.793000000000001Q8.5 -16.830000000000002 10.506 -16.830000000000002Q12.614 -16.830000000000002 13.923000000000002 -15.827000000000002Q15.232000000000001 -14.824000000000002 15.674000000000001 -12.716000000000001H15.164000000000001Q15.776000000000002 -14.620000000000001 17.357000000000003 -15.725000000000001Q18.938000000000002 -16.830000000000002 21.046000000000003 -16.830000000000002Q22.916 -16.830000000000002 24.123 -16.116Q25.330000000000002 -15.402000000000001 25.942 -13.957Q26.554000000000002 -12.512 26.554000000000002 -10.302000000000001V-1.1900000000000002Q26.554000000000002 -0.51 26.197000000000003 -0.136Q25.840000000000003 0.23800000000000002 25.16 0.23800000000000002Q24.514000000000003 0.23800000000000002 24.157000000000004 -0.136Q23.8 -0.51 23.8 -1.1900000000000002V-10.166Q23.8 -12.444 23.018 -13.515Q22.236 -14.586 20.366000000000003 -14.586Q18.326 -14.586 17.153 -13.175Q15.98 -11.764000000000001 15.98 -9.350000000000001V-1.1900000000000002Q15.98 -0.51 15.623000000000001 -0.136Q15.266000000000002 0.23800000000000002 14.586 0.23800000000000002Q13.940000000000001 0.23800000000000002 13.583000000000002 -0.136Q13.226 -0.51 13.226 -1.1900000000000002V-10.166Q13.226 -12.444 12.427 -13.515Q11.628 -14.586 9.792000000000002 -14.586Q7.752000000000001 -14.586 6.579000000000001 -13.175Q5.406000000000001 -11.764000000000001 5.406000000000001 -9.350000000000001V-1.1900000000000002Q5.406000000000001 0.23800000000000002 4.0120000000000005 0.23800000000000002Z"/>
+        <path d="M36.39 0.30600000000000005Q34.690000000000005 0.30600000000000005 33.34700000000001 -0.357Q32.004000000000005 -1.02 31.222 -2.176Q30.44 -3.3320000000000003 30.44 -4.760000000000001Q30.44 -6.596 31.375 -7.65Q32.31 -8.704 34.469 -9.146Q36.628 -9.588000000000001 40.368 -9.588000000000001H41.898V-7.7860000000000005H40.402Q37.648 -7.7860000000000005 36.06700000000001 -7.531000000000001Q34.486000000000004 -7.276000000000001 33.857 -6.664000000000001Q33.228 -6.0520000000000005 33.228 -4.930000000000001Q33.228 -3.5360000000000005 34.197 -2.652Q35.166000000000004 -1.7680000000000002 36.832 -1.7680000000000002Q38.19200000000001 -1.7680000000000002 39.229000000000006 -2.414Q40.266000000000005 -3.06 40.861000000000004 -4.182Q41.456 -5.304 41.456 -6.766000000000001V-10.642000000000001Q41.456 -12.750000000000002 40.606 -13.685000000000002Q39.756 -14.620000000000001 37.818000000000005 -14.620000000000001Q36.628 -14.620000000000001 35.438 -14.314Q34.248000000000005 -14.008000000000001 32.922000000000004 -13.328000000000001Q32.446000000000005 -13.090000000000002 32.106 -13.175Q31.766000000000002 -13.260000000000002 31.562000000000005 -13.532Q31.358000000000004 -13.804 31.324000000000005 -14.161000000000001Q31.290000000000003 -14.518 31.477000000000004 -14.858Q31.664 -15.198 32.072 -15.402000000000001Q33.568000000000005 -16.150000000000002 35.03 -16.490000000000002Q36.492000000000004 -16.830000000000002 37.818000000000005 -16.830000000000002Q39.96000000000001 -16.830000000000002 41.354000000000006 -16.133000000000003Q42.748000000000005 -15.436000000000002 43.428000000000004 -14.025000000000002Q44.108000000000004 -12.614 44.108000000000004 -10.404V-1.1900000000000002Q44.108000000000004 -0.51 43.785000000000004 -0.136Q43.462 0.23800000000000002 42.85 0.23800000000000002Q42.20400000000001 0.23800000000000002 41.864000000000004 -0.136Q41.524 -0.51 41.524 -1.1900000000000002V-3.842H41.830000000000005Q41.55800000000001 -2.5500000000000003 40.793000000000006 -1.6320000000000001Q40.028000000000006 -0.7140000000000001 38.906000000000006 -0.20400000000000001Q37.784000000000006 0.30600000000000005 36.39 0.30600000000000005Z"/>
+        <path d="M54.998000000000005 0.30600000000000005Q52.788000000000004 0.30600000000000005 51.139 -0.748Q49.49 -1.802 48.589 -3.723Q47.688 -5.644 47.688 -8.262Q47.688 -10.914000000000001 48.589 -12.835Q49.49 -14.756 51.139 -15.793000000000001Q52.788000000000004 -16.830000000000002 54.998000000000005 -16.830000000000002Q57.242000000000004 -16.830000000000002 58.84 -15.708000000000002Q60.438 -14.586 60.982 -12.682H60.608000000000004V-22.814Q60.608000000000004 -23.494000000000003 60.965 -23.851000000000003Q61.322 -24.208000000000002 62.002 -24.208000000000002Q62.648 -24.208000000000002 63.005 -23.851000000000003Q63.362 -23.494000000000003 63.362 -22.814V-1.1900000000000002Q63.362 -0.51 63.022000000000006 -0.136Q62.682 0.23800000000000002 62.002 0.23800000000000002Q61.356 0.23800000000000002 60.999 -0.136Q60.642 -0.51 60.642 -1.1900000000000002V-4.42L61.016000000000005 -3.9440000000000004Q60.472 -2.0060000000000002 58.857 -0.8500000000000001Q57.242000000000004 0.30600000000000005 54.998000000000005 0.30600000000000005ZM55.576 -1.9040000000000001Q57.106 -1.9040000000000001 58.262 -2.652Q59.418000000000006 -3.4000000000000004 60.047000000000004 -4.828Q60.676 -6.256 60.676 -8.262Q60.676 -11.356000000000002 59.29900000000001 -12.988000000000001Q57.922000000000004 -14.620000000000001 55.576 -14.620000000000001Q54.012 -14.620000000000001 52.873000000000005 -13.889000000000001Q51.734 -13.158000000000001 51.105000000000004 -11.747Q50.476 -10.336 50.476 -8.262Q50.476 -5.202 51.870000000000005 -3.553Q53.264 -1.9040000000000001 55.576 -1.9040000000000001Z"/>
+        <path d="M75.476 0.30600000000000005Q72.858 0.30600000000000005 70.971 -0.7310000000000001Q69.084 -1.7680000000000002 68.047 -3.6720000000000006Q67.00999999999999 -5.5760000000000005 67.00999999999999 -8.228Q67.00999999999999 -10.812000000000001 68.03 -12.733Q69.05 -14.654000000000002 70.83500000000001 -15.742Q72.62 -16.830000000000002 74.966 -16.830000000000002Q76.632 -16.830000000000002 77.958 -16.269000000000002Q79.28399999999999 -15.708000000000002 80.219 -14.654000000000002Q81.154 -13.600000000000001 81.64699999999999 -12.104000000000001Q82.14 -10.608 82.14 -8.738000000000001Q82.14 -8.194 81.834 -7.939Q81.52799999999999 -7.684 80.95 -7.684H69.118V-9.486H80.304L79.76 -9.044Q79.76 -10.88 79.21600000000001 -12.155000000000001Q78.672 -13.430000000000001 77.63499999999999 -14.110000000000001Q76.598 -14.790000000000001 75.03399999999999 -14.790000000000001Q73.3 -14.790000000000001 72.09299999999999 -13.991Q70.886 -13.192 70.274 -11.781Q69.66199999999999 -10.370000000000001 69.66199999999999 -8.5V-8.296000000000001Q69.66199999999999 -5.168 71.175 -3.536Q72.688 -1.9040000000000001 75.476 -1.9040000000000001Q76.632 -1.9040000000000001 77.771 -2.21Q78.91 -2.516 79.998 -3.2300000000000004Q80.474 -3.5360000000000005 80.86500000000001 -3.519Q81.256 -3.5020000000000002 81.494 -3.281Q81.732 -3.06 81.81700000000001 -2.737Q81.902 -2.414 81.749 -2.04Q81.596 -1.6660000000000001 81.154 -1.3940000000000001Q80.032 -0.5780000000000001 78.502 -0.136Q76.972 0.30600000000000005 75.476 0.30600000000000005Z"/>
+        <path d="M102.25399999999999 0.30600000000000005Q100.00999999999999 0.30600000000000005 98.395 -0.8500000000000001Q96.78 -2.0060000000000002 96.236 -3.9440000000000004L96.61 -4.3180000000000005V-1.1900000000000002Q96.61 -0.51 96.253 -0.136Q95.896 0.23800000000000002 95.25 0.23800000000000002Q94.57 0.23800000000000002 94.22999999999999 -0.136Q93.89 -0.51 93.89 -1.1900000000000002V-22.814Q93.89 -23.494000000000003 94.22999999999999 -23.851000000000003Q94.57 -24.208000000000002 95.25 -24.208000000000002Q95.896 -24.208000000000002 96.27 -23.851000000000003Q96.64399999999999 -23.494000000000003 96.64399999999999 -22.814V-12.682H96.236Q96.814 -14.586 98.41199999999999 -15.708000000000002Q100.00999999999999 -16.830000000000002 102.25399999999999 -16.830000000000002Q104.49799999999999 -16.830000000000002 106.13 -15.793000000000001Q107.762 -14.756 108.663 -12.835Q109.564 -10.914000000000001 109.564 -8.262Q109.564 -5.644 108.663 -3.723Q107.762 -1.802 106.113 -0.748Q104.464 0.30600000000000005 102.25399999999999 0.30600000000000005ZM101.676 -1.9040000000000001Q103.24 -1.9040000000000001 104.37899999999999 -2.652Q105.518 -3.4000000000000004 106.14699999999999 -4.828Q106.776 -6.256 106.776 -8.262Q106.776 -11.356000000000002 105.399 -12.988000000000001Q104.02199999999999 -14.620000000000001 101.676 -14.620000000000001Q100.146 -14.620000000000001 98.99000000000001 -13.889000000000001Q97.834 -13.158000000000001 97.205 -11.747Q96.576 -10.336 96.576 -8.262Q96.576 -5.202 97.97 -3.553Q99.364 -1.9040000000000001 101.676 -1.9040000000000001Z"/>
+        <path d="M116.884 6.3580000000000005Q116.374 6.3580000000000005 116.068 6.086Q115.762 5.814 115.711 5.355Q115.66 4.896000000000001 115.864 4.42L118.21000000000001 -0.8500000000000001V0.34L111.682 -14.824000000000002Q111.478 -15.334000000000001 111.54599999999999 -15.776Q111.614 -16.218 111.95400000000001 -16.490000000000002Q112.294 -16.762 112.906 -16.762Q113.45 -16.762 113.756 -16.524Q114.062 -16.286 114.3 -15.674000000000001L119.876 -2.0060000000000002H118.958L124.602 -15.674000000000001Q124.874 -16.286 125.18 -16.524Q125.486 -16.762 126.06400000000001 -16.762Q126.608 -16.762 126.897 -16.490000000000002Q127.186 -16.218 127.237 -15.793Q127.288 -15.368 127.084 -14.858L118.38 5.2700000000000005Q118.108 5.882000000000001 117.785 6.120000000000001Q117.462 6.3580000000000005 116.884 6.3580000000000005Z"/>
+        </g>
+        <g transform="translate(148.112 114.796)" fill="#18314E">
+        <path d="M19.227999999999998 0.76Q14.363999999999999 0.76 10.677999999999999 -1.596Q6.992 -3.952 4.9399999999999995 -8.322Q2.888 -12.692 2.888 -18.62Q2.888 -24.624 4.9399999999999995 -28.918Q6.992 -33.211999999999996 10.677999999999999 -35.568Q14.363999999999999 -37.924 19.227999999999998 -37.924Q23.864 -37.924 27.322 -35.644Q30.779999999999998 -33.364 31.996 -29.64H31.16V-49.4Q31.16 -51.756 32.376 -52.971999999999994Q33.592 -54.187999999999995 35.872 -54.187999999999995Q38.152 -54.187999999999995 39.406 -52.971999999999994Q40.66 -51.756 40.66 -49.4V-4.256Q40.66 -1.9 39.444 -0.6459999999999999Q38.228 0.608 35.948 0.608Q33.668 0.608 32.452 -0.6459999999999999Q31.236 -1.9 31.236 -4.256V-10.184L32.072 -7.904Q30.932 -3.952 27.436 -1.596Q23.939999999999998 0.76 19.227999999999998 0.76ZM21.887999999999998 -6.46Q24.7 -6.46 26.828 -7.827999999999999Q28.956 -9.196 30.134 -11.893999999999998Q31.311999999999998 -14.591999999999999 31.311999999999998 -18.62Q31.311999999999998 -24.7 28.727999999999998 -27.701999999999998Q26.144 -30.704 21.887999999999998 -30.704Q19.076 -30.704 16.948 -29.374000000000002Q14.82 -28.044 13.642 -25.346Q12.464 -22.648 12.464 -18.62Q12.464 -12.616 15.047999999999998 -9.538Q17.631999999999998 -6.46 21.887999999999998 -6.46Z"/>
+        <path d="M60.876000000000005 0.76Q56.848 0.76 53.694 -0.7979999999999999Q50.540000000000006 -2.356 48.754000000000005 -5.016Q46.968 -7.676 46.968 -11.02Q46.968 -15.123999999999999 49.096000000000004 -17.518Q51.224000000000004 -19.912 56.012 -20.976Q60.8 -22.04 68.856 -22.04H72.656V-16.567999999999998H68.932Q64.22 -16.567999999999998 61.408 -16.112Q58.596000000000004 -15.655999999999999 57.418000000000006 -14.553999999999998Q56.24 -13.452 56.24 -11.475999999999999Q56.24 -8.968 57.988 -7.372Q59.736000000000004 -5.776 62.852000000000004 -5.776Q65.36 -5.776 67.298 -6.954Q69.236 -8.132 70.376 -10.184Q71.516 -12.235999999999999 71.516 -14.895999999999999V-23.636Q71.516 -27.436 69.844 -29.107999999999997Q68.172 -30.779999999999998 64.22 -30.779999999999998Q62.016000000000005 -30.779999999999998 59.470000000000006 -30.247999999999998Q56.92400000000001 -29.715999999999998 54.112 -28.424Q52.668000000000006 -27.74 51.566 -28.043999999999997Q50.464000000000006 -28.348 49.85600000000001 -29.298Q49.248000000000005 -30.247999999999998 49.248000000000005 -31.387999999999998Q49.248000000000005 -32.528 49.85600000000001 -33.629999999999995Q50.464000000000006 -34.732 51.908 -35.263999999999996Q55.404 -36.708 58.634 -37.316Q61.864000000000004 -37.924 64.524 -37.924Q69.99600000000001 -37.924 73.53 -36.251999999999995Q77.064 -34.58 78.812 -31.198Q80.56 -27.816 80.56 -22.496V-4.256Q80.56 -1.9 79.42 -0.6459999999999999Q78.28 0.608 76.152 0.608Q74.024 0.608 72.846 -0.6459999999999999Q71.668 -1.9 71.668 -4.256V-7.904H72.27600000000001Q71.744 -5.244 70.186 -3.306Q68.628 -1.3679999999999999 66.272 -0.30399999999999994Q63.916000000000004 0.76 60.876000000000005 0.76Z"/>
+        <path d="M93.176 0.608Q90.896 0.608 89.68 -0.6459999999999999Q88.464 -1.9 88.464 -4.256V-32.984Q88.464 -35.339999999999996 89.68 -36.556Q90.896 -37.772 93.1 -37.772Q95.304 -37.772 96.52000000000001 -36.556Q97.736 -35.339999999999996 97.736 -32.984V-27.436L96.9 -29.715999999999998Q98.42 -33.516 101.612 -35.72Q104.804 -37.924 109.212 -37.924Q113.696 -37.924 116.584 -35.796Q119.47200000000001 -33.668 120.612 -29.259999999999998H119.548Q121.068 -33.288 124.564 -35.605999999999995Q128.06 -37.924 132.62 -37.924Q136.876 -37.924 139.65 -36.251999999999995Q142.424 -34.58 143.792 -31.198Q145.16 -27.816 145.16 -22.648V-4.256Q145.16 -1.9 143.906 -0.6459999999999999Q142.652 0.608 140.372 0.608Q138.09199999999998 0.608 136.87599999999998 -0.6459999999999999Q135.66 -1.9 135.66 -4.256V-22.268Q135.66 -26.524 134.25400000000002 -28.5Q132.848 -30.476 129.504 -30.476Q125.78 -30.476 123.652 -27.854Q121.524 -25.232 121.524 -20.596V-4.256Q121.524 -1.9 120.30799999999999 -0.6459999999999999Q119.092 0.608 116.812 0.608Q114.532 0.608 113.27799999999999 -0.6459999999999999Q112.024 -1.9 112.024 -4.256V-22.268Q112.024 -26.524 110.618 -28.5Q109.212 -30.476 105.944 -30.476Q102.22 -30.476 100.092 -27.854Q97.964 -25.232 97.964 -20.596V-4.256Q97.964 0.608 93.176 0.608Z"/>
+        <path d="M157.77599999999998 0.532Q155.49599999999998 0.532 154.27999999999997 -0.8359999999999999Q153.064 -2.2039999999999997 153.064 -4.636V-32.528Q153.064 -35.036 154.27999999999997 -36.366Q155.49599999999998 -37.696 157.77599999999998 -37.696Q160.05599999999998 -37.696 161.31 -36.366Q162.564 -35.036 162.564 -32.528V-4.636Q162.564 -2.2039999999999997 161.348 -0.8359999999999999Q160.132 0.532 157.77599999999998 0.532ZM157.77599999999998 -44.763999999999996Q155.11599999999999 -44.763999999999996 153.634 -46.093999999999994Q152.152 -47.424 152.152 -49.78Q152.152 -52.211999999999996 153.634 -53.504Q155.11599999999999 -54.796 157.77599999999998 -54.796Q160.512 -54.796 161.95600000000002 -53.504Q163.4 -52.211999999999996 163.4 -49.78Q163.4 -47.424 161.95600000000002 -46.093999999999994Q160.512 -44.763999999999996 157.77599999999998 -44.763999999999996Z"/>
+        <path d="M182.77999999999997 0.76Q178.75199999999998 0.76 175.59799999999998 -0.7979999999999999Q172.444 -2.356 170.658 -5.016Q168.87199999999999 -7.676 168.87199999999999 -11.02Q168.87199999999999 -15.123999999999999 171.0 -17.518Q173.128 -19.912 177.916 -20.976Q182.70399999999998 -22.04 190.76 -22.04H194.55999999999997V-16.567999999999998H190.83599999999998Q186.124 -16.567999999999998 183.31199999999998 -16.112Q180.49999999999997 -15.655999999999999 179.32199999999997 -14.553999999999998Q178.14399999999998 -13.452 178.14399999999998 -11.475999999999999Q178.14399999999998 -8.968 179.892 -7.372Q181.64 -5.776 184.75599999999997 -5.776Q187.26399999999998 -5.776 189.202 -6.954Q191.14 -8.132 192.27999999999997 -10.184Q193.42 -12.235999999999999 193.42 -14.895999999999999V-23.636Q193.42 -27.436 191.748 -29.107999999999997Q190.076 -30.779999999999998 186.124 -30.779999999999998Q183.92 -30.779999999999998 181.37399999999997 -30.247999999999998Q178.82799999999997 -29.715999999999998 176.016 -28.424Q174.57199999999997 -27.74 173.46999999999997 -28.043999999999997Q172.368 -28.348 171.76 -29.298Q171.152 -30.247999999999998 171.152 -31.387999999999998Q171.152 -32.528 171.76 -33.629999999999995Q172.368 -34.732 173.81199999999998 -35.263999999999996Q177.308 -36.708 180.53799999999998 -37.316Q183.76799999999997 -37.924 186.428 -37.924Q191.89999999999998 -37.924 195.43399999999997 -36.251999999999995Q198.968 -34.58 200.716 -31.198Q202.464 -27.816 202.464 -22.496V-4.256Q202.464 -1.9 201.32399999999998 -0.6459999999999999Q200.18399999999997 0.608 198.05599999999998 0.608Q195.928 0.608 194.75 -0.6459999999999999Q193.57199999999997 -1.9 193.57199999999997 -4.256V-7.904H194.17999999999998Q193.648 -5.244 192.08999999999997 -3.306Q190.53199999999998 -1.3679999999999999 188.176 -0.30399999999999994Q185.82 0.76 182.77999999999997 0.76Z"/>
+        <path d="M214.92799999999997 0.608Q212.64799999999997 0.608 211.43199999999996 -0.6459999999999999Q210.21599999999998 -1.9 210.21599999999998 -4.256V-32.984Q210.21599999999998 -35.339999999999996 211.43199999999996 -36.556Q212.64799999999997 -37.772 214.85199999999998 -37.772Q217.05599999999998 -37.772 218.272 -36.556Q219.48799999999997 -35.339999999999996 219.48799999999997 -32.984V-27.816L218.652 -29.715999999999998Q220.32399999999998 -33.744 223.858 -35.834Q227.392 -37.924 231.87599999999998 -37.924Q236.35999999999999 -37.924 239.248 -36.251999999999995Q242.13599999999997 -34.58 243.57999999999998 -31.198Q245.02399999999997 -27.816 245.02399999999997 -22.648V-4.256Q245.02399999999997 -1.9 243.808 -0.6459999999999999Q242.59199999999998 0.608 240.31199999999998 0.608Q238.03199999999998 0.608 236.77799999999996 -0.6459999999999999Q235.52399999999997 -1.9 235.52399999999997 -4.256V-22.192Q235.52399999999997 -26.524 233.89 -28.5Q232.25599999999997 -30.476 228.83599999999998 -30.476Q224.65599999999998 -30.476 222.18599999999998 -27.854Q219.71599999999998 -25.232 219.71599999999998 -20.9V-4.256Q219.71599999999998 0.608 214.92799999999997 0.608Z"/>
+        </g>
+        </g>
+      </svg>
       </a>
-      <nav id="navigation" class="navigation" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#proyectos">Portafolio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a class="button button-small" href="#contacto">Hablemos</a>
-      </nav>
     </div>
   </header>
-
   <main id="contenido" class="wrap">
-    <div class="section-stack">
-      <div class="stack-edges" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="stack-anchor first-stack-anchor" aria-hidden="true"></div>
-      <div class="overview section-frame" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <section class="hero" aria-labelledby="hero-title">
-              <div class="hero-content">
-                <p class="eyebrow">Desarrollo web independiente</p>
-                <h1 id="hero-title">Diseño web<br><span>para tu negocio.</span></h1>
-                <p class="hero-description">Soy Damián Marchesin. Desarrollo sitios y tiendas online, y te ayudo a gestionarlos después del lanzamiento.</p>
-                <div class="hero-actions">
-                  <a class="button" href="#proyectos">Ver portafolio</a>
-                  <a class="button button-outline" href="#contacto">Hablemos</a>
-                </div>
-              </div>
-            </section>
+    <section class="home-hero" aria-labelledby="home-title">
+      <header class="home-intro">
+        <svg class="home-brand__logo" viewBox="0 0 398.14 132" width="398.14" height="132" role="img" aria-label="Made by Damian" focusable="false">
+          <use href="#damian-logo-artwork"></use>
+        </svg>
+        <h1 id="home-title">Desarrollo web para tu negocio</h1>
+        <p>Soy Damián Marchesin, desarrollador web independiente.</p>
+      </header>
 
-            <aside class="quick-panel" aria-labelledby="quick-title">
-              <figure class="photo-mat hero-photo">
-                <img src="foto-desarrollo.webp" alt="" width="1200" height="800" decoding="async" fetchpriority="high">
-              </figure>
-              <h2 id="quick-title">En qué te puedo ayudar</h2>
-              <div class="quick-links">
-                <a href="#desarrollo"><span><strong>Desarrollo web</strong><small>Sitios y sistemas a medida</small></span></a>
-                <a href="#comercio"><span><strong>Comercio electrónico</strong><small>Catálogos y tiendas online</small></span></a>
-                <a href="#gestion"><span><strong>Gestión y automatización</strong><small>Soporte e integraciones</small></span></a>
-                <a href="#publicidad"><span><strong>Publicidad digital</strong><small>Meta Ads y Google Ads</small></span></a>
-              </div>
-            </aside>
-          </div>
+      <div class="home-layout">
+        <div>
+          <h2 class="home-section-title" id="home-social-title">Contacto y redes</h2>
+          <ul class="home-social" aria-labelledby="home-social-title">
+            <li>
+              <a class="home-social__item home-social__item--primary" href="https://wa.me/5491178190457" target="_blank" rel="noopener noreferrer">
+                <span class="home-social__badge" aria-hidden="true">
+                  <svg class="home-social__icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M20.7 11.7a8.7 8.7 0 0 1-12.9 7.6L3.4 20.5l1.2-4.3A8.7 8.7 0 1 1 20.7 11.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M9 6.9c-.5 0-1.3.7-1.3 1.8 0 2.5 3 5.9 5.9 6.8 1.3.4 2.6-.3 2.9-1.2.1-.4.1-.6-.2-.7l-2-1c-.3-.1-.5-.1-.7.2l-.7.8c-.2.2-.4.2-.7 0-1.3-.6-2.3-1.6-2.9-2.8-.1-.2-.1-.4.1-.6l.5-.6c.2-.2.2-.4.1-.7l-.8-1.9c-.1-.1-.1-.1-.2-.1Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="home-social__label"><strong>Hablemos por WhatsApp</strong><small>Contame sobre tu proyecto</small></span>
+              </a>
+            </li>
+            <li>
+              <a class="home-social__item" href="https://www.instagram.com/hidamiian_/" target="_blank" rel="noopener noreferrer">
+                <span class="home-social__badge" aria-hidden="true">
+                  <svg class="home-social__icon" viewBox="0 0 24 24" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="home-social__label"><strong>Instagram</strong><small>@hidamiian_</small></span>
+              </a>
+            </li>
+            <li>
+              <a class="home-social__item" href="https://x.com/Damiian_37" target="_blank" rel="noopener noreferrer" aria-label="X, @Damiian_37">
+                <span class="home-social__badge" aria-hidden="true">
+                  <svg class="home-social__icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="home-social__label"><strong>@Damiian_37</strong></span>
+              </a>
+            </li>
+            <li>
+              <a class="home-social__item" href="https://www.facebook.com/profile.php?id=61597960615980" target="_blank" rel="noopener noreferrer">
+                <span class="home-social__badge" aria-hidden="true">
+                  <svg class="home-social__icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M14 22v-9h3l.5-3.3H14V7.6c0-1 .3-1.7 1.8-1.7h1.9V3a24 24 0 0 0-2.7-.1c-2.7 0-4.6 1.7-4.6 4.7v2.1H7.3V13h3.1v9Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="home-social__label"><strong>Facebook</strong><small>Damián Marchesin</small></span>
+              </a>
+            </li>
+          </ul>
+          <section class="home-projects" aria-labelledby="home-projects-title">
+            <h2 class="home-section-title" id="home-projects-title">Proyectos</h2>
+            <a class="home-work__project" href="portafolio.html">
+              <span class="home-work__preview" aria-hidden="true">
+                <img src="italica3d-actual.jpg" alt="" width="1280" height="720" decoding="async">
+                <img src="nph-fotografia.jpg" alt="" width="1280" height="720" decoding="async">
+              </span>
+              <span class="home-work__meta">
+                <strong class="home-work__action">Ver proyectos</strong>
+                <span class="home-work__action" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </section>
         </div>
-      </div>
 
-      <div class="stack-anchor" id="italica3d"><span id="proyectos"></span></div>
-      <article class="project-card panel" aria-labelledby="italica-title" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <h2 class="project-section-title">Proyectos realizados</h2>
-            <div class="project-visual" data-tilt>
-              <div class="project-preview">
-                <div class="preview-bar">
-                  <span class="preview-live">Vista actualizada</span>
-                  <a href="https://italica3d.com.ar/" target="_blank" rel="noopener noreferrer">italica3d.com.ar</a>
-                </div>
-                <a class="preview-image" href="https://italica3d.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web de Itálica 3D">
-                  <img id="italica-preview" src="italica3d-actual.jpg" data-snapshot="italica3d-actual.jpg" alt="Vista de la web de Itálica 3D" width="1280" height="720" loading="lazy">
-                </a>
+        <section aria-labelledby="home-work-title">
+          <h2 class="home-section-title" id="home-work-title">Servicios web</h2>
+          <div class="home-services">
+            <article class="home-service">
+              <div>
+                <h3 id="service-landing">Landing pages</h3>
+                <p>Una página para presentar una oferta, una campaña o un lanzamiento.</p>
               </div>
-            </div>
-            <div class="project-details">
-              <p class="eyebrow">Comercio electrónico</p>
-              <h3 id="italica-title">Itálica 3D</h3>
-              <p>Desarrollé y gestiono el catálogo online de este comercio de filamentos, impresoras 3D e insumos en Caseros, Buenos Aires.</p>
-              <ul class="project-features">
-                <li>Búsqueda y filtros de productos.</li>
-                <li>Control de stock y fichas con variantes.</li>
-                <li>Carrito con pedidos por WhatsApp.</li>
-              </ul>
-              <a class="button button-outline" href="https://italica3d.com.ar/" target="_blank" rel="noopener noreferrer">Ver sitio web</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <div class="stack-anchor project-anchor" id="nph-fotografia"></div>
-      <article class="project-card panel" aria-labelledby="nph-title" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <div class="project-visual project-visual-nph" data-tilt>
-              <div class="project-preview">
-                <div class="preview-bar">
-                  <span class="preview-live">Vista actualizada</span>
-                  <a href="https://www.nphfotografia.com.ar/" target="_blank" rel="noopener noreferrer">nphfotografia.com.ar</a>
-                </div>
-                <a class="preview-image" href="https://www.nphfotografia.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web de NPH Fotografía">
-                  <img id="nph-preview" src="nph-fotografia.jpg" data-snapshot="nph-fotografia.jpg" alt="Vista de la portada y el portafolio de NPH Fotografía" width="1280" height="720" loading="lazy">
-                </a>
-              </div>
-            </div>
-            <div class="project-details">
-              <p class="eyebrow">Galerías y comercio electrónico</p>
-              <h3 id="nph-title">NPH Fotografía</h3>
-              <p>Sitio para explorar galerías de eventos y sesiones, elegir fotografías y contactar al estudio desde la misma página.</p>
-              <ul class="project-features">
-                <li>Portafolio con filtros por categoría.</li>
-                <li>Carrito integrado al sitio.</li>
-                <li>Consultas de sesiones por WhatsApp o correo.</li>
-              </ul>
-              <a class="button button-outline" href="https://www.nphfotografia.com.ar/" target="_blank" rel="noopener noreferrer">Ver sitio web</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <div class="stack-anchor" id="servicios"></div>
-      <section class="section-frame" aria-labelledby="services-title" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <div class="section-heading">
-              <h2 id="services-title">Qué puedo hacer por tu negocio</h2>
-              <p>Podés contratar un servicio para un sitio que ya está en funcionamiento o combinar varios para lanzar tu próximo proyecto.</p>
-            </div>
-            <div class="service-grid">
-              <article class="service-card panel" id="desarrollo">
-                <h3>Desarrollo web</h3>
-                <p>Páginas institucionales, landing pages y sistemas a medida. Diseño para celular y computadora, con panel administrativo cuando el proyecto lo requiere.</p>
-                <a class="text-link" href="#contacto" data-service="Desarrollo web">Consultar por una web</a>
-              </article>
-              <article class="service-card panel" id="comercio">
-                <h3>Comercio electrónico</h3>
-                <p>Catálogos con pedidos por WhatsApp y tiendas con carrito, pagos y envíos. Integración de stock, notificaciones y recuperación de carritos según tu operación.</p>
-                <a class="text-link" href="#contacto" data-service="Tienda online con carrito y pagos">Consultar por una tienda</a>
-              </article>
-              <article class="service-card panel" id="gestion">
-                <h3>Gestión y automatización</h3>
-                <p>Actualizaciones, copias de respaldo, soporte técnico y cambios de contenido. Si necesitás conectar herramientas o automatizar tareas, reviso cómo funciona tu negocio para definir el alcance.</p>
-                <a class="text-link" href="#contacto" data-service="Plan mensual de gestión">Consultar por gestión</a>
-              </article>
-              <article class="service-card panel" id="publicidad">
-                <h3>Publicidad digital</h3>
-                <p>Gestión de campañas en Meta y Google, medición de consultas o compras, optimización y reportes. También puedo trabajar con campañas que ya tenés en marcha.</p>
-                <a class="text-link" href="#contacto" data-service="Gestión publicitaria">Consultar por publicidad</a>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="stack-anchor" id="sobre-mi"></div>
-      <section class="section-frame studio-grid" aria-label="Sobre mí y cómo trabajo" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <article class="about-card panel">
-              <p class="eyebrow">Sobre mí</p>
-              <h2>Soy Damián<br>Marchesin.</h2>
-              <p>Trabajo con negocios desde Buenos Aires, Argentina. Me ocupo personalmente de entender cómo vendés, diseñar tu web y acompañarte después de publicarla si necesitás soporte.</p>
-              <a class="text-link" href="#contacto">Contame sobre tu negocio</a>
+              <a class="home-service__consult" id="consult-landing" href="https://wa.me/5491178190457?text=Hola%20Dami%C3%A1n%2C%20quiero%20consultar%20por%20una%20landing%20page." target="_blank" rel="noopener noreferrer" aria-labelledby="consult-landing service-landing">Consultar por WhatsApp</a>
             </article>
-            <section class="process-card panel" id="metodo" aria-labelledby="process-title">
-              <h2 id="process-title">Cómo trabajamos</h2>
-              <figure class="photo-mat process-photo">
-                <img src="foto-cuaderno.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              </figure>
-              <ol class="process-list">
-                <li><strong>Me contás qué necesitás.</strong><p>Revisamos tu web, tu tienda o la idea que querés poner en marcha.</p></li>
-                <li><strong>Definimos el proyecto.</strong><p>Acordamos qué incluye, los accesos y la fecha de entrega.</p></li>
-                <li><strong>Probamos y publicamos.</strong><p>Probás el sitio antes de salir en línea. Durante 60 días corrijo errores del desarrollo original.</p></li>
-              </ol>
-            </section>
+            <article class="home-service">
+              <div>
+                <h3 id="service-web">Páginas web</h3>
+                <p>Un sitio a medida para mostrar tus servicios y facilitar las consultas.</p>
+              </div>
+              <a class="home-service__consult" id="consult-web" href="https://wa.me/5491178190457?text=Hola%20Dami%C3%A1n%2C%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer" aria-labelledby="consult-web service-web">Consultar por WhatsApp</a>
+            </article>
+            <article class="home-service">
+              <div>
+                <h3 id="service-store">Tiendas online</h3>
+                <p>Una tienda con catálogo, carrito y pedidos por WhatsApp.</p>
+              </div>
+              <a class="home-service__consult" id="consult-store" href="https://wa.me/5491178190457?text=Hola%20Dami%C3%A1n%2C%20quiero%20consultar%20por%20una%20tienda%20online." target="_blank" rel="noopener noreferrer" aria-labelledby="consult-store service-store">Consultar por WhatsApp</a>
+            </article>
           </div>
-        </div>
-      </section>
-
-      <div class="stack-anchor" id="preguntas"></div>
-      <section class="section-frame faq-grid" aria-labelledby="faq-title" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <div class="section-heading"><h2 id="faq-title">Preguntas frecuentes</h2></div>
-            <div class="faq-list panel">
-              <details open><summary>¿Podés trabajar sobre mi web actual?</summary><p>Sí. Primero reviso cómo está hecha y qué accesos tenemos para definir qué podemos mejorar.</p></details>
-              <details open><summary>¿Puedo actualizar mi sitio por mi cuenta?</summary><p>Si tu proyecto incluye un panel de administración, te muestro cómo usarlo. También puedo ocuparme de los cambios si preferís delegarlos.</p></details>
-              <details open><summary>¿Qué accesos recibo al final del proyecto?</summary><p>Antes de empezar acordamos qué queda a tu nombre, qué archivos recibís y cómo acceder a los servicios que use tu web.</p></details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="stack-anchor" id="contacto"></div>
-      <section class="section-frame contact panel" aria-labelledby="contact-title" data-scroll-panel>
-        <div class="stack-window">
-          <div class="stack-content">
-            <div class="contact-intro">
-              <p class="eyebrow">Contacto</p>
-              <h2 id="contact-title">Hablemos de<br>tu proyecto.</h2>
-              <p>Contame qué querés lanzar o mejorar. El formulario prepara el mensaje para que me lo envíes por WhatsApp.</p>
-              <p class="contact-info"><a href="tel:+5491178190457">11 7819 0457</a><a href="mailto:damiian.marchesin@gmail.com">damiian.marchesin@gmail.com</a></p>
-            </div>
-              <form id="quote-form" class="quote-form" action="https://wa.me/5491178190457" method="get" target="_blank" rel="noopener noreferrer" aria-describedby="quote-note">
-                <div class="form-row">
-                  <div class="form-field">
-                    <label for="client-name">Tu nombre</label>
-                    <input id="client-name" type="text" autocomplete="name" placeholder="Nombre y apellido" maxlength="80" required>
-                  </div>
-                  <div class="form-field">
-                    <label for="client-business">Tu negocio <span>(opcional)</span></label>
-                    <input id="client-business" type="text" autocomplete="organization" placeholder="Nombre del negocio" maxlength="100">
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="service-select">¿Qué necesitás?</label>
-                  <select id="service-select" required>
-                    <option value="" disabled selected>Elegí el servicio principal</option>
-                    <optgroup label="Desarrollo web">
-                      <option>Desarrollo web</option>
-                      <option>Página web básica</option>
-                      <option>Página web empresarial</option>
-                      <option>Landing page</option>
-                      <option>Sistema de gestión a medida</option>
-                    </optgroup>
-                    <optgroup label="Comercio electrónico">
-                      <option>Catálogo con pedidos por WhatsApp</option>
-                      <option>Tienda online con carrito y pagos</option>
-                      <option>Automatización e integraciones</option>
-                    </optgroup>
-                    <optgroup label="Servicios mensuales">
-                      <option>Plan mensual de gestión</option>
-                      <option>Gestión publicitaria</option>
-                    </optgroup>
-                    <optgroup label="Paquetes">
-                      <option>Paquete Presencia digital</option>
-                      <option>Paquete Comercio online</option>
-                      <option>Paquete Catálogo online</option>
-                      <option>Paquete Tienda online</option>
-                      <option>Paquete Comercio y publicidad</option>
-                    </optgroup>
-                    <option>Necesito asesoramiento para elegir</option>
-                  </select>
-                </div>
-                <fieldset class="quote-extras">
-                  <legend>¿Querés sumar algo más? <span>(opcional)</span></legend>
-                  <div class="quote-choices">
-                    <label><input type="checkbox" value="Gestión mensual"> Gestión mensual</label>
-                    <label><input type="checkbox" value="Automatización"> Automatización</label>
-                    <label><input type="checkbox" value="Meta Ads"> Meta Ads</label>
-                    <label><input type="checkbox" value="Google Ads"> Google Ads</label>
-                  </div>
-                </fieldset>
-                <div class="form-row">
-                  <div class="form-field">
-                    <label for="client-website">Web actual <span>(opcional)</span></label>
-                    <input id="client-website" type="text" inputmode="url" autocomplete="url" placeholder="www.tunegocio.com.ar" maxlength="160">
-                  </div>
-                  <div class="form-field">
-                    <label for="client-timeline">Plazo estimado <span>(opcional)</span></label>
-                    <input id="client-timeline" type="text" placeholder="Ej. dentro de un mes" maxlength="80">
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="client-project">Contame sobre tu proyecto</label>
-                  <textarea id="client-project" rows="4" maxlength="1000" placeholder="Ej. Ya vendo por WhatsApp y quiero automatizar los pedidos." required></textarea>
-                </div>
-                <input type="hidden" name="text" id="quote-message" value="Hola Damián, quiero solicitar un presupuesto.">
-                <button type="submit" class="button button-light">Consultar por WhatsApp</button>
-                <p id="quote-note" class="form-note">Se abrirá WhatsApp con todos los datos de tu consulta listos para enviar.</p>
-              </form>
-          </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </section>
   </main>
-
-  <footer class="wrap site-footer">
-    <a class="brand" href="#inicio"><span class="brand-symbol" aria-hidden="true">DM</span><span>Damián Marchesin</span></a>
-    <span>© <span id="year">2026</span> · Buenos Aires, Argentina</span>
-    <a class="text-link" href="#inicio">Volver arriba</a>
-  </footer>
-  <script src="script.js?v=apilado-unificado" defer></script>
+  <script src="script.js" defer></script>
+  <script src="logo-loader.js" defer></script>
 </body>
 </html>
