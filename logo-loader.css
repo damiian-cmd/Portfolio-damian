@@ -33,9 +33,3 @@
 @media (max-width: 500px) {
   .logo-intro__art { width: 84vw; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-intro-active:not(.logo-intro-requested) { overflow: visible; }
-  .logo-intro-active:not(.logo-intro-requested) .logo-intro { display: none; }
-  .logo-intro-active:not(.logo-intro-requested) .logo-header-art { visibility: visible; }
-}

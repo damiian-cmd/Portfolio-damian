@@ -53,15 +53,10 @@
   const root = document.documentElement;
   const intro = document.querySelector(".logo-intro");
   const destination = document.querySelector(".logo-header-art");
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let isPlaying = false;
 
-  function shouldReduceMotion() {
-    return motion.matches && !root.classList.contains("logo-intro-requested");
-  }
-
   function playIntro() {
-    if (shouldReduceMotion() || isPlaying) return;
+    if (isPlaying) return;
 
     isPlaying = true;
     root.classList.add("logo-intro-active");
@@ -89,7 +84,7 @@
     function finish() {
       stop();
       listeners.abort();
-      root.classList.remove("logo-intro-active", "logo-intro-requested");
+      root.classList.remove("logo-intro-active");
       logo.remove();
       intro.style.removeProperty("--intro-curtain");
       isPlaying = false;
@@ -136,8 +131,7 @@
     }
 
     function syncPlayback() {
-      if (shouldReduceMotion()) finish();
-      else if (document.hidden) stop();
+      if (document.hidden) stop();
       else if (frame === null) frame = requestAnimationFrame(tick);
     }
 
@@ -148,7 +142,6 @@
       if (!intro.contains(event.target)) finish();
     }, options);
     document.addEventListener("visibilitychange", syncPlayback, options);
-    motion.addEventListener("change", syncPlayback, options);
     window.addEventListener("pagehide", finish, options);
     render();
     syncPlayback();
@@ -163,6 +156,10 @@
   });
 
   window.addEventListener("hashchange", () => {
-    if (!location.hash) playIntro();
+    if (!location.hash || location.hash === "#inicio") playIntro();
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) playIntro();
   });
 })();
